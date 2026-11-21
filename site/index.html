@@ -1202,47 +1202,6 @@ gtag('config', 'G-RVW79M5P7C');
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Tabs
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    });
-  });
-
-  // Footer: links de Sectores activan su pestaña específica
-  document.querySelectorAll('[data-goto-tab]').forEach(link => {
-    link.addEventListener('click', () => {
-      const btn = document.querySelector(`.tab-btn[data-tab="${link.dataset.gotoTab}"]`);
-      if (btn) btn.click();
-    });
-  });
-
-  // Hint de scroll en tabs: fade al interactuar + auto-nudge al entrar en vista
-  const tabsBar = document.querySelector('.tabs');
-  const tabsWrap = document.querySelector('.tabs-wrap');
-  const seen = () => tabsWrap.classList.add('seen');
-  const updateHint = () => {
-    seen();
-    tabsWrap.classList.toggle('end', tabsBar.scrollLeft + tabsBar.clientWidth >= tabsBar.scrollWidth - 12);
-  };
-  if (tabsBar.scrollWidth <= tabsBar.clientWidth) seen();
-  tabsBar.addEventListener('scroll', updateHint);
-  tabsBar.addEventListener('click', seen, { once: true });
-  const nudgeIO = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    nudgeIO.disconnect();
-    if (reduceMotion || tabsBar.scrollWidth <= tabsBar.clientWidth) return;
-    setTimeout(() => {
-      tabsBar.scrollTo({ left: 70, behavior: 'smooth' });
-      setTimeout(() => tabsBar.scrollTo({ left: 0, behavior: 'smooth' }), 700);
-    }, 600);
-  }, { threshold: 0.4 });
-  nudgeIO.observe(tabsWrap);
-
   // FAQ accordion
   document.querySelectorAll('.faq-item').forEach(item => {
     const q = item.querySelector('.faq-q');
