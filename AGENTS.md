@@ -30,6 +30,11 @@ y TUS respectivamente.
 - `worker-panel/` — Cloudflare Worker `tus-panel`: proxy + auth de
   `unknownshoppers.com/panel*` hacia el Apps Script. Secretos: `PANEL_KEY`, `PANEL_PASS`.
 - `worker/` — worker de WhatsApp (TUS WhatsApp).
+- `worker-lab/` — worker `tus-lab` en `unknownshoppers.com/labapi/*`: backend de
+  `site/lab.html` (estudio: POST /image → Gemini flash-image, POST /tts → OpenAI
+  gpt-4o-mini-tts) y `site/rs.html` (GET/POST /rs → proxy Apps Script, pestaña
+  `rs` del Sheet). Secretos: `LAB_KEY`, `GEMINI_KEY`, `OPENAI_KEY`, `PANEL_KEY`,
+  `APPS_TOKEN`. Auth de las páginas: header `x-lab-key`.
 - `ejms/` — creativos (post-shopper.png, post-empresa.png, post-shopper27) +
   `prospeccion-empresas.md` (templates B2B + pipeline de prospectos).
 - `src/` + `public/` — landing Next.js legada (el formulario vive ya en `site/registro/`).
