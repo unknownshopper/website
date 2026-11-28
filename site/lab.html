@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab — The Unknown Shopper</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f6fb; --ink: #141632; --muted: #6b7194;
+    --accent: #2563eb; --cyan: #0d9ec4; --green: #0e9f6e;
+    --line: #d9dded; --card: #fff; --navy: #0f2547;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; justify-content:space-between; align-items:center;
+           padding:18px 28px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-family:'Space Grotesk'; font-size:1.15rem; }
+  header h1 span { color:var(--cyan); }
+  nav a { font-size:.85rem; color:var(--muted); text-decoration:none; margin-left:14px; }
+  nav a:hover { color:var(--accent); }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 80px; }
+
+  .pipeline { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:26px 0 40px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px;
+          padding:18px; position:relative; }
+  .step::after { content:'→'; position:absolute; right:-14px; top:50%; transform:translateY(-50%);
+                 color:var(--cyan); font-weight:700; }
+  .step:last-child::after { display:none; }
+  .step b { display:block; font-family:'Space Grotesk'; font-size:.95rem; margin-bottom:6px; }
+  .step .n { display:inline-block; background:var(--navy); color:#fff; border-radius:8px;
+             padding:2px 9px; font-size:.72rem; font-family:'Space Grotesk'; margin-bottom:8px; }
+  .step p { font-size:.78rem; color:var(--muted); line-height:1.45; }
+
+  section h2 { font-family:'Space Grotesk'; font-size:1.25rem; margin:38px 0 14px; }
+  section h2 small { font-family:'Inter'; font-weight:400; font-size:.78rem; color:var(--muted); margin-left:8px; }
+
+  .video-card { background:var(--card); border:1px solid var(--line); border-radius:16px;
+                padding:22px; margin-bottom:18px; }
+  .video-card h3 { font-family:'Space Grotesk'; font-size:1rem; margin-bottom:4px; }
+  .video-card .meta { font-size:.78rem; color:var(--muted); margin-bottom:14px; }
+  .video-card .meta code { background:#eef1f8; padding:1px 6px; border-radius:6px; }
+
+  .scenes { display:grid; gap:10px; }
+  .scene { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fbfcff; }
+  .scene b { font-family:'Space Grotesk'; font-size:.85rem; color:var(--navy); }
+  .scene .vo { font-size:.85rem; font-style:italic; color:#333; margin:6px 0; line-height:1.5; }
+  .scene .vis { font-size:.78rem; color:var(--muted); }
+
+  .prompt { background:var(--navy); color:#cfe0f5; border-radius:12px; padding:14px 16px;
+            font-size:.78rem; line-height:1.55; font-family:ui-monospace,monospace;
+            white-space:pre-wrap; margin-top:8px; }
+  .prompt b { color:#7fd4f0; }
+
+  .files { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+  .file { background:var(--card); border:1px solid var(--line); border-radius:10px;
+          padding:10px 14px; font-size:.8rem; }
+  .file code { color:var(--accent); font-size:.78rem; }
+  .file span { display:block; color:var(--muted); font-size:.72rem; margin-top:2px; }
+
+  .note { background:#fff8e6; border:1px solid #f0dfae; border-radius:12px;
+          padding:14px 18px; font-size:.85rem; margin-top:24px; line-height:1.55; }
+  @media (max-width:820px){ .pipeline{grid-template-columns:1fr 1fr;} .step::after{display:none;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧪 Lab <span>· The Unknown Shopper</span></h1>
+  <nav>
+    <a href="/">Sitio</a><a href="/obsi.html">Ecosistema</a><a href="/rs.html">RS</a><a href="/panel">Panel</a>
+  </nav>
+</header>
+<main>
+
+  <div class="pipeline">
+    <div class="step"><span class="n">1 · GUION</span><b>Historia en escenas</b>
+      <p>Problema real del cliente, no features. Espejo de su operación → diagnóstico → solución.</p></div>
+    <div class="step"><span class="n">2 · PROMPTS</span><b>Imágenes IA</b>
+      <p>Prompt en inglés, sin texto en la imagen (la IA escribe mal), 16:9, estilo consistente navy+cyan.</p></div>
+    <div class="step"><span class="n">3 · ASSETS</span><b>Composición</b>
+      <p>Logo montado (chip blanco o versión light según fondo), warp en perspectiva para pantallas.</p></div>
+    <div class="step"><span class="n">4 · VIDEO</span><b>Edición</b>
+      <p>5s por escena, crossfade 0.9s, zoom sutil alternado. Logo abre y cierra. H.264 1080p.</p></div>
+  </div>
+
+  <section>
+    <h2>Video · "Los 2 frentes" <small>32s · 1080p · ejms/vidpres/tus-2frentes.mp4</small></h2>
+    <div class="video-card">
+      <h3>Guion (voz en off)</h3>
+      <p class="meta">Estructura: problema → problema → diagnóstico → solución de 2 vías</p>
+      <div class="scenes">
+        <div class="scene"><b>Escena 1 · Atracción</b> — escritorio multi-monitor, Ad Spend ↑ ventas ↓
+          <p class="vo">"Su negocio ya paga por cada click. ¿Su pauta está configurada para vender — o solo para gastar? Objetivos mal puestos, audiencias quemadas, contenido que no convierte."</p>
+          <p class="vis">Visual: POV escritorio, 2 monitores con feed de redes + dashboard, pantalla grande con gráfica de inversión alta / ventas bajas.</p></div>
+        <div class="scene"><b>Escena 2 · Ejecución</b> — restaurante, clientes ignorados
+          <p class="vo">"Y cuando el cliente llega: nadie menciona la promo que lo trajo, no se le da la atención debida. Pagó lo mínimo y se fue."</p>
+          <p class="vis">Visual: restaurante a media capacidad, comensales esperando, personal platicando sin atender.</p></div>
+        <div class="scene"><b>Escena 3 · Diagnóstico</b> — director con reporte flaggeado + laptop TUS
+          <p class="vo">"Después usted ve ventas bajas. Son dos frentes a atacar: sus Redes — lo estratégico — y su Capital Humano — la capacitación."</p>
+          <p class="vis">Visual: manos sosteniendo reporte con hallazgos en rojo, laptop mostrando logo TUS en pantalla (warp).</p></div>
+        <div class="scene"><b>Escena 4 · Cierre</b> — dashboard verde + equipo capacitado
+          <p class="vo">"The Unknown Shopper trabaja los dos: auditamos y optimizamos su pauta en Google y Meta, medimos su piso con evaluaciones incógnitas y capacitamos a su equipo. Datos reales, no suposiciones."</p>
+          <p class="vis">Visual: laptop con dashboard en verde "configurado", al fondo personal recién entrenado listo para operar.</p></div>
+        <div class="scene"><b>Escena 5 · End card</b> — logo sobre navy + CTA
+          <p class="vo">Texto en pantalla: unknownshoppers.com/empresas</p>
+          <p class="vis">Visual: fondo navy con estelas de luz convergiendo, logo versión light centrado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prompts maestros <small>los que produjeron los assets de "Los 2 frentes"</small></h2>
+    <div class="video-card">
+      <div class="prompt"><b>1 · Atracción:</b> Cinematic first-person POV photo of a modern executive desk at dusk: two computer monitors displaying a social media feed with sponsored post layouts and an ads dashboard with graphs and metrics (abstract, no readable text), a third larger wall-mounted screen showing a declining sales line chart next to a rising red "ad spend" bar chart. Moody blue ambient lighting, shallow depth of field, dark navy and cyan color grade, photorealistic, 16:9</div>
+      <div class="prompt"><b>2 · Ejecución:</b> Documentary-style photo inside a mid-size casual restaurant in Mexico at lunch hour: a customer seated alone at a table visibly waiting, looking around with a slightly frustrated expression, empty water glass, no menu offered; two waiters in the background chatting with each other leaning on the counter, ignoring the tables; other diners looking around for service. Natural window light, muted colors, realistic, candid atmosphere, 16:9</div>
+      <div class="prompt"><b>3 · Diagnóstico:</b> Close-up POV photo of hands holding a printed business report on a desk: the report shows two highlighted findings with checkboxes — one icon of a phone/megaphone representing marketing channels, one icon of people representing staff service — partially red-flagged graphs; next to the report an open laptop showing a clean dark-blue website header (no readable text). Decision-making mood, warm desk lamp light, navy and cyan accents, photorealistic, 16:9</div>
+      <div class="prompt"><b>4 · Cierre:</b> First-person POV photo: laptop screen in the foreground showing a bright business dashboard with rising sales charts, green checkmarks and "configured" status indicators (abstract, no readable text); through the open glass door in the soft-focus background, a small team of uniformed restaurant staff in matching aprons standing in a brief training huddle, attentive and ready. Optimistic morning light, clean corporate tone, navy and cyan grade, photorealistic, 16:9</div>
+      <div class="prompt"><b>5 · End card:</b> Minimal dark navy-blue gradient background with a subtle large soft-focus magnifying glass silhouette and faint cyan light trails flowing like a funnel from left to right converging toward the lower right corner, clean premium corporate style, empty center area for logo and text overlay, 16:9</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Producciones <small>videos terminados</small></h2>
+    <div class="files">
+      <div class="file"><code>ejms/vidpres/tus-2frentes.mp4</code><span>32s · "Los 2 frentes" · escenas IA + logo</span></div>
+      <div class="file"><code>ejms/video/tus-hero-video.mp4</code><span>33s · hero real del sitio grabado</span></div>
+      <div class="file"><code>ejms/video/tus-ads-video.mp4</code><span>21s · 6 escenas de marca</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Assets de marca <small>reutilizables</small></h2>
+    <div class="files">
+      <div class="file"><code>ejms/logotus.png</code><span>logo transparente oficial (letras negras)</span></div>
+      <div class="file"><code>ejms/vidpres/logotus_light.png</code><span>logo azul claro + stroke oscuro → fondos navy</span></div>
+      <div class="file"><code>ejms/vidpres/logotus_white.png</code><span>logo blanco puro → fondos oscuros</span></div>
+      <div class="file"><code>ejms/vidpres/logochip.png</code><span>logo en pastilla blanca redondeada → fotos</span></div>
+    </div>
+    <div class="note">
+      <b>Reglas que aprendimos:</b> nunca texto generado por IA (sale deformado — el copy va encima en edición) ·
+      el logo de letras negras NO va directo sobre fondo oscuro: usar <code>logotus_light</code> o el chip blanco ·
+      para montar en pantallas de laptop/monitor: warp en perspectiva sobre el trapecio real del display, nunca rectángulo plano ·
+      Google Ads solo acepta video vía YouTube (unlisted basta) o MP4 directo en el grupo de recursos.
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

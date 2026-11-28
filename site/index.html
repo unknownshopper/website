@@ -746,8 +746,8 @@ gtag('config', 'G-RVW79M5P7C');
 <div class="video-modal" id="videoModal" aria-hidden="true">
   <div class="video-modal-box">
     <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Cerrar video">✕</button>
-    <!-- Pega aquí el iframe del video (YouTube/Vimeo) reemplazando este placeholder -->
-    <div class="video-modal-placeholder">Video próximamente</div>
+    <video src="assets/tus-2frentes.mp4" controls playsinline preload="metadata"
+           style="width:100%;display:block;border-radius:14px"></video>
   </div>
 </div>
 
@@ -1333,7 +1333,8 @@ gtag('config', 'G-RVW79M5P7C');
   // Modal de video "Ver cómo funciona"
   const videoModal = document.getElementById('videoModal');
   const openVideo = e => { e.preventDefault(); videoModal.classList.add('open'); videoModal.setAttribute('aria-hidden', 'false'); };
-  const closeVideo = () => { videoModal.classList.remove('open'); videoModal.setAttribute('aria-hidden', 'true'); };
+  const closeVideo = () => { videoModal.classList.remove('open'); videoModal.setAttribute('aria-hidden', 'true');
+    const v = videoModal.querySelector('video'); if (v) v.pause(); };
   document.getElementById('btnVideo').addEventListener('click', openVideo);
   document.getElementById('videoModalClose').addEventListener('click', closeVideo);
   videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideo(); });

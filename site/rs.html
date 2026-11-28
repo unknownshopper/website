@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RS · Redes — The Unknown Shopper</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:#f6f6fb; --ink:#141632; --muted:#6b7194; --accent:#2563eb;
+    --cyan:#0d9ec4; --green:#0e9f6e; --amber:#d97706; --red:#dc2626;
+    --line:#d9dded; --card:#fff; --navy:#0f2547;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;
+         border-bottom:1px solid var(--line);background:var(--card)}
+  header h1{font-family:'Space Grotesk';font-size:1.15rem}
+  header h1 span{color:var(--cyan)}
+  nav a{font-size:.85rem;color:var(--muted);text-decoration:none;margin-left:14px}
+  nav a:hover{color:var(--accent)}
+  main{max-width:1150px;margin:0 auto;padding:30px 20px 80px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{font-family:'Space Grotesk';font-size:1.6rem;display:block}
+  .stat span{font-size:.75rem;color:var(--muted)}
+  .stat.idea b{color:var(--muted)} .stat.prod b{color:var(--amber)}
+  .stat.prog b{color:var(--accent)} .stat.pub b{color:var(--green)}
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+  .toolbar h2{font-family:'Space Grotesk';font-size:1.2rem}
+  .btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 16px;
+       font-family:'Inter';font-size:.82rem;cursor:pointer}
+  .btn:hover{background:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
+        border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th{background:var(--navy);color:#fff;font-family:'Space Grotesk';font-weight:500;
+     font-size:.75rem;text-align:left;padding:12px 14px}
+  td{padding:11px 14px;border-top:1px solid var(--line);font-size:.83rem;vertical-align:middle}
+  td input,td select{width:100%;border:1px solid transparent;background:transparent;
+     font-family:'Inter';font-size:.83rem;padding:4px 6px;border-radius:7px;color:var(--ink)}
+  td input:focus,td select:focus{outline:none;border-color:var(--cyan);background:#fff}
+  select.st{padding:4px 8px;border-radius:8px;font-weight:600;font-size:.75rem}
+  .st-idea{background:#eef1f8;color:var(--muted)}
+  .st-produccion{background:#fdf3e0;color:var(--amber)}
+  .st-programado{background:#e3edfd;color:var(--accent)}
+  .st-publicado{background:#e2f5ec;color:var(--green)}
+  .plat{font-weight:600;font-size:.78rem;padding:3px 9px;border-radius:8px;display:inline-block}
+  .p-fb{background:#e7efff;color:#1877f2}.p-ig{background:#fde8f3;color:#c13584}
+  .p-tt{background:#eee;color:#111}.p-yt{background:#ffe5e5;color:#ff0000}
+  .del{color:var(--red);cursor:pointer;font-size:1rem;border:0;background:none;padding:4px}
+  .del:hover{opacity:.7}
+  .empty{padding:34px;text-align:center;color:var(--muted);font-size:.85rem}
+
+  .addrow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr 1fr auto;gap:8px;margin-top:16px;
+          background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px}
+  .addrow input,.addrow select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;
+     font-family:'Inter';font-size:.82rem}
+  .hint{font-size:.75rem;color:var(--muted);margin-top:10px}
+  @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.addrow{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📡 RS <span>· The Unknown Shopper</span></h1>
+  <nav>
+    <a href="/">Sitio</a><a href="/lab.html">Lab</a><a href="/obsi.html">Ecosistema</a><a href="/panel">Panel</a>
+  </nav>
+</header>
+<main>
+
+  <div class="stats">
+    <div class="stat idea"><b id="cIdea">0</b><span>Ideas / guion</span></div>
+    <div class="stat prod"><b id="cProd">0</b><span>En producción</span></div>
+    <div class="stat prog"><b id="cProg">0</b><span>Programados</span></div>
+    <div class="stat pub"><b id="cPub">0</b><span>Publicados</span></div>
+  </div>
+
+  <div class="toolbar">
+    <h2>Calendario de contenido</h2>
+    <button class="btn ghost" id="btnExport">Exportar JSON</button>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th>Video / pieza</th><th>Plataforma</th><th>Estado</th><th>Fecha</th><th>Link</th><th>Views</th><th>Notas</th><th></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty">Sin piezas todavía — agrega la primera abajo.</div>
+
+  <div class="addrow">
+    <input id="nNombre" placeholder="Nombre de la pieza / video">
+    <select id="nPlat">
+      <option value="fb">Facebook</option><option value="ig">Instagram</option>
+      <option value="tt">TikTok</option><option value="yt">YouTube</option>
+    </select>
+    <select id="nEstado">
+      <option value="idea">Idea</option><option value="produccion">Producción</option>
+      <option value="programado">Programado</option><option value="publicado">Publicado</option>
+    </select>
+    <input id="nFecha" type="date">
+    <input id="nLink" placeholder="URL (cuando exista)">
+    <input id="nViews" type="number" min="0" placeholder="Views">
+    <button class="btn" id="btnAdd">+ Agregar</button>
+  </div>
+  <p class="hint">Los datos viven en este navegador (localStorage). Exporta el JSON para respaldo o para migrar a un backend después.</p>
+
+</main>
+<script>
+const KEY = 'tus_rs_items';
+let items = [];
+try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ items = []; }
+if (!items.length) {
+  items = [
+    {nombre:'Los 2 frentes',plat:'yt',estado:'produccion',fecha:'',link:'',views:'',notas:'tus-2frentes.mp4'},
+    {nombre:'Hero del sitio',plat:'yt',estado:'publicado',fecha:'2026-11-21',link:'https://youtu.be/wVYiWnTvyU4',views:'',notas:'unlisted · asset PMax'},
+    {nombre:'Escenas de marca',plat:'yt',estado:'publicado',fecha:'2026-11-21',link:'https://youtu.be/4CHGaVkiKEQ',views:'',notas:'unlisted · asset PMax'},
+  ];
+  save();
+}
+const PLATS = {fb:'Facebook',ig:'Instagram',tt:'TikTok',yt:'YouTube'};
+const ESTADOS = ['idea','produccion','programado','publicado'];
+const rows = document.getElementById('rows');
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(items)); render(); }
+function render(){
+  rows.innerHTML='';
+  document.getElementById('empty').style.display = items.length ? 'none' : 'block';
+  const cnt = {idea:0,produccion:0,programado:0,publicado:0};
+  items.forEach((it,i)=>{
+    cnt[it.estado] = (cnt[it.estado]||0)+1;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input value="${esc(it.nombre)}" data-i="${i}" data-f="nombre"></td>
+      <td><span class="plat p-${it.plat}">${PLATS[it.plat]||it.plat}</span></td>
+      <td><select class="st st-${it.estado}" data-i="${i}" data-f="estado">
+        ${ESTADOS.map(e=>`<option value="${e}" ${e===it.estado?'selected':''}>${e[0].toUpperCase()+e.slice(1)}</option>`).join('')}
+      </select></td>
+      <td><input type="date" value="${it.fecha||''}" data-i="${i}" data-f="fecha"></td>
+      <td><input value="${esc(it.link||'')}" placeholder="—" data-i="${i}" data-f="link"></td>
+      <td><input type="number" min="0" value="${it.views||''}" data-i="${i}" data-f="views" style="width:70px"></td>
+      <td><input value="${esc(it.notas||'')}" data-i="${i}" data-f="notas"></td>
+      <td><button class="del" data-del="${i}" title="Eliminar">✕</button></td>`;
+    rows.appendChild(tr);
+  });
+  cIdea.textContent=cnt.idea; cProd.textContent=cnt.produccion;
+  cProg.textContent=cnt.programado; cPub.textContent=cnt.publicado;
+}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+rows.addEventListener('change', e=>{
+  const el=e.target, i=+el.dataset.i, f=el.dataset.f;
+  if(i==null||!f) return;
+  items[i][f]=el.value;
+  if(f==='estado'){ el.className='st st-'+el.value; }
+  save();
+});
+rows.addEventListener('click', e=>{
+  const d=e.target.dataset.del;
+  if(d!=null){ items.splice(+d,1); save(); }
+});
+document.getElementById('btnAdd').addEventListener('click',()=>{
+  const nombre=document.getElementById('nNombre').value.trim();
+  if(!nombre) return;
+  items.push({nombre,plat:nPlat.value,estado:nEstado.value,fecha:nFecha.value,
+              link:nLink.value.trim(),views:nViews.value,notas:''});
+  nNombre.value=''; nLink.value=''; nViews.value='';
+  save();
+});
+document.getElementById('btnExport').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='tus-rs.json'; a.click();
+});
+render();
+</script>
+</body>
+</html>
