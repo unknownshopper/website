@@ -17,12 +17,16 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-  header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;
-         border-bottom:1px solid var(--line);background:var(--card)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;
+         border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap;gap:10px}
   header h1{font-family:'Space Grotesk';font-size:1.15rem}
   header h1 span{color:var(--cyan)}
   nav a{font-size:.85rem;color:var(--muted);text-decoration:none;margin-left:14px}
   nav a:hover{color:var(--accent)}
+  .keybox{display:flex;gap:8px;align-items:center}
+  .keybox input{border:1px solid var(--line);border-radius:9px;padding:7px 12px;
+    font-size:.82rem;font-family:'Inter';width:190px}
+  .keybox label{font-size:.75rem;color:var(--muted)}
   main{max-width:1150px;margin:0 auto;padding:30px 20px 80px}
 
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
@@ -64,12 +68,18 @@
   .addrow input,.addrow select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;
      font-family:'Inter';font-size:.82rem}
   .hint{font-size:.75rem;color:var(--muted);margin-top:10px}
+  #sync{font-size:.75rem;color:var(--muted)}
+  #sync.ok{color:var(--green)} #sync.err{color:var(--red)}
   @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.addrow{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header>
   <h1>📡 RS <span>· The Unknown Shopper</span></h1>
+  <div class="keybox">
+    <label for="labKey">Clave</label>
+    <input id="labKey" type="password" placeholder="LAB_KEY" autocomplete="off">
+  </div>
   <nav>
     <a href="/">Sitio</a><a href="/lab.html">Lab</a><a href="/obsi.html">Ecosistema</a><a href="/panel">Panel</a>
   </nav>
@@ -84,7 +94,7 @@
   </div>
 
   <div class="toolbar">
-    <h2>Calendario de contenido</h2>
+    <h2>Calendario de contenido <span id="sync"></span></h2>
     <button class="btn ghost" id="btnExport">Exportar JSON</button>
   </div>
 
@@ -111,26 +121,54 @@
     <input id="nViews" type="number" min="0" placeholder="Views">
     <button class="btn" id="btnAdd">+ Agregar</button>
   </div>
-  <p class="hint">Los datos viven en este navegador (localStorage). Exporta el JSON para respaldo o para migrar a un backend después.</p>
+  <p class="hint">Los datos viven en el Sheet "Registros TUS" (pestaña <b>rs</b>) — los mismos en cualquier dispositivo con la clave.</p>
 
 </main>
 <script>
-const KEY = 'tus_rs_items';
+const API = '/labapi/rs';
 let items = [];
-try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ items = []; }
-if (!items.length) {
-  items = [
-    {nombre:'Los 2 frentes',plat:'yt',estado:'produccion',fecha:'',link:'',views:'',notas:'tus-2frentes.mp4'},
-    {nombre:'Hero del sitio',plat:'yt',estado:'publicado',fecha:'2026-11-21',link:'https://youtu.be/wVYiWnTvyU4',views:'',notas:'unlisted · asset PMax'},
-    {nombre:'Escenas de marca',plat:'yt',estado:'publicado',fecha:'2026-11-21',link:'https://youtu.be/4CHGaVkiKEQ',views:'',notas:'unlisted · asset PMax'},
-  ];
-  save();
-}
 const PLATS = {fb:'Facebook',ig:'Instagram',tt:'TikTok',yt:'YouTube'};
 const ESTADOS = ['idea','produccion','programado','publicado'];
 const rows = document.getElementById('rows');
+const syncEl = document.getElementById('sync');
+const keyEl = document.getElementById('labKey');
+keyEl.value = sessionStorage.getItem('tus_lab_key') || '';
+keyEl.addEventListener('change',()=>{ sessionStorage.setItem('tus_lab_key',keyEl.value); load(); });
+const key = () => keyEl.value.trim();
 
-function save(){ localStorage.setItem(KEY, JSON.stringify(items)); render(); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+async function load(){
+  if(!key()){ syncEl.textContent='· pon tu clave arriba'; render(); return; }
+  syncEl.textContent='· cargando…'; syncEl.className='';
+  try{
+    const r = await fetch(API,{headers:{'x-lab-key':key()}});
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error||'error');
+    items = d.items || [];
+    syncEl.textContent='· sincronizado'; syncEl.className='ok';
+  }catch(e){ syncEl.textContent='· sin conexión (lista local)'; syncEl.className='err'; }
+  render();
+}
+
+let saveT;
+function save(){
+  render();
+  clearTimeout(saveT);
+  saveT = setTimeout(async()=>{
+    if(!key()) return;
+    syncEl.textContent='· guardando…'; syncEl.className='';
+    try{
+      const r = await fetch(API,{method:'POST',
+        headers:{'content-type':'application/json','x-lab-key':key()},
+        body:JSON.stringify({items})});
+      const d = await r.json();
+      if(!d.ok) throw new Error(d.error||'error');
+      syncEl.textContent='· guardado ✓'; syncEl.className='ok';
+    }catch(e){ syncEl.textContent='· error al guardar'; syncEl.className='err'; }
+  }, 600);
+}
+
 function render(){
   rows.innerHTML='';
   document.getElementById('empty').style.display = items.length ? 'none' : 'block';
@@ -144,9 +182,9 @@ function render(){
       <td><select class="st st-${it.estado}" data-i="${i}" data-f="estado">
         ${ESTADOS.map(e=>`<option value="${e}" ${e===it.estado?'selected':''}>${e[0].toUpperCase()+e.slice(1)}</option>`).join('')}
       </select></td>
-      <td><input type="date" value="${it.fecha||''}" data-i="${i}" data-f="fecha"></td>
+      <td><input type="date" value="${esc(it.fecha||'')}" data-i="${i}" data-f="fecha"></td>
       <td><input value="${esc(it.link||'')}" placeholder="—" data-i="${i}" data-f="link"></td>
-      <td><input type="number" min="0" value="${it.views||''}" data-i="${i}" data-f="views" style="width:70px"></td>
+      <td><input type="number" min="0" value="${esc(String(it.views??''))}" data-i="${i}" data-f="views" style="width:70px"></td>
       <td><input value="${esc(it.notas||'')}" data-i="${i}" data-f="notas"></td>
       <td><button class="del" data-del="${i}" title="Eliminar">✕</button></td>`;
     rows.appendChild(tr);
@@ -154,7 +192,6 @@ function render(){
   cIdea.textContent=cnt.idea; cProd.textContent=cnt.produccion;
   cProg.textContent=cnt.programado; cPub.textContent=cnt.publicado;
 }
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
 rows.addEventListener('change', e=>{
   const el=e.target, i=+el.dataset.i, f=el.dataset.f;
@@ -180,7 +217,7 @@ document.getElementById('btnExport').addEventListener('click',()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download='tus-rs.json'; a.click();
 });
-render();
+load();
 </script>
 </body>
 </html>
