@@ -1572,6 +1572,8 @@
 .chat-msg.me { background: linear-gradient(120deg, #2563eb, #0d9ec4); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
 .chat-msg a { color: #2563eb; font-weight: 600; }
 .chat-msg.me a { color: #fff; text-decoration: underline; }
+.chat-who { display: block; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #7c3aed; margin: -1px 0 3px; }
+.chat-msg.inco { border-color: #ddd0f5; }
 .chat-chips {
   display: flex; gap: 6px; padding: 10px 12px; flex-wrap: wrap;
   background: #f6f6fb; border-top: 1px solid #eceef7;
