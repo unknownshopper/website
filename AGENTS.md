@@ -21,6 +21,11 @@ reporte con evidencia vende la solución. Líneas:
 Marcas muertas/absorbidas: **Olmeca Code** y **Datos Duros** → consolidadas en PIRIA
 y TUS respectivamente.
 
+**YouTube TUS = canal de entrega, no de marketing.** Al canal se suben ~16 videos/mes:
+son las evaluaciones del cliente de cafeterías (CLC). No es frente de pauta/ads.
+`lab.html` (estudio de producción con Gemini/OpenAI) quedó en pausa — distractor,
+no prioridad; el worker-lab sigue desplegado por si se retoma.
+
 ## Arquitectura operativa
 
 - `site/` — sitio estático público (index, registro/, empresas/, panel/, obsi.html,
