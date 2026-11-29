@@ -1440,6 +1440,20 @@ gtag('config', 'G-RVW79M5P7C');
       ? { a: best.a, w: best.w }
       : { a: "Esa me la reservo — de lo que sí sé, pregúnteme por mystery shopping, la plataforma, cobertura o registro. Para todo lo demás: the@unknownshoppers.com." };
   }
+  let incoCount = 0, skitDone = false;
+  function respond(q) {
+    const r = answer(q);
+    if (r.w === 'i' && !skitDone && ++incoCount >= 2) {
+      skitDone = true;
+      setTimeout(() => addMsg('Permítame — le paso con <b>Incógnito</b>, que es el que anda en campo.'), 400);
+      setTimeout(() => addMsg('¿Qué pasó, Lupita?', false, 'i'), 1500);
+      setTimeout(() => addMsg('Nos están preguntando en serio — a ti te toca contarlo, tú eres el que entra.', false), 2700);
+      setTimeout(() => addMsg('Ajá, entonces sí me toca decirlo a mí. Va:', false, 'i'), 3900);
+      setTimeout(() => addMsg(r.a, false, 'i'), 5000);
+      return;
+    }
+    setTimeout(() => addMsg(r.a, false, r.w), 400);
+  }
   function openChat() {
     chatPanel.classList.add('open');
     chatPanel.setAttribute('aria-hidden', 'false');
@@ -1448,7 +1462,7 @@ gtag('config', 'G-RVW79M5P7C');
       addMsg("¡Hola! Soy <b>Lupita Insider</b> — la que le dice lo que sus clientes no le dicen. ¿Sobre qué le cuento?");
       document.getElementById('chatChips').innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
       document.getElementById('chatChips').querySelectorAll('button').forEach(b =>
-        b.addEventListener('click', () => { addMsg(b.textContent, true); setTimeout(() => { const r = answer(b.textContent); addMsg(r.a, false, r.w); }, 350); })
+        b.addEventListener('click', () => { addMsg(b.textContent, true); respond(b.textContent); })
       );
     }
     document.getElementById('chatText').focus();
@@ -1464,7 +1478,7 @@ gtag('config', 'G-RVW79M5P7C');
     const safe = q.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     addMsg(safe, true);
     inp.value = '';
-    setTimeout(() => { const r = answer(q); addMsg(r.a, false, r.w); }, 400);
+    respond(q);
   });
 
   // Spotlight en cards del bento
