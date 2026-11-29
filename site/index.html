@@ -1343,7 +1343,7 @@ gtag('config', 'G-RVW79M5P7C');
   // ===== Chat asistente (base de conocimiento ampliable) =====
   const KB = [
     { k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal"],
-      a: "¡Hola! Soy el asistente de The Unknown Shopper. Puedo contarte qué es el mystery shopping, cómo funciona nuestra plataforma, cobertura, o cómo registrarte como shopper o empresa. ¿Qué te interesa?" },
+      a: "¡Hola! Soy el asistente de <b>The Unknown Shopper</b> — el que le dice lo que sus clientes no le dicen. Puedo contarle del mystery shopping, la plataforma de reportes, cobertura, o cómo registrarse. ¿Por dónde empezamos?" },
     { k: ["mystery shopper", "que es un shopper", "incognito", "comprador incognito", "cliente incognito", "cliente misterioso"],
       a: "Un <b>mystery shopper</b> es una persona capacitada que visita un negocio haciéndose pasar por un cliente común y documenta objetivamente su experiencia: tiempos, trato, cumplimiento de protocolos. El personal nunca sabe que está siendo evaluado, así que los datos reflejan la operación real." },
     { k: ["como funciona", "proceso", "metodologia", "como trabajan", "pasos"],
@@ -1353,7 +1353,7 @@ gtag('config', 'G-RVW79M5P7C');
     { k: ["sectores", "giros", "industrias", "que negocios", "tipos de negocio"],
       a: "Trabajamos por vertical: <b>retail</b> (puntos de venta y anaqueles), <b>comparativo A/B</b> (sucursales o competidores con el mismo guion), <b>posventa automotriz</b> y <b>salud</b> (del agendamiento a la venta)." },
     { k: ["competencia", "benchmark", "comparativa", "comparar sucursales"],
-      a: "Con el <b>módulo de competencia</b> evaluamos marcas similares con el mismo guion: tú contra tu competencia, lado a lado, en cada criterio." },
+      a: "Con el <b>módulo de competencia</b> evaluamos marcas similares con el mismo guion: tú contra tu competencia, lado a lado, en cada criterio. Y sí — su competencia también cree que atiende bien." },
     { k: ["plataforma", "reportes", "dashboard", "panel", "kpi", "reporte", "sistema"],
       a: "No entregamos un archivo: entregamos un <b>sistema de reportes</b>. Cada rol entra con su login y ve reportes individuales, globales e históricos, gráficas, puntos de atención y la matriz comparativa entre sucursales y franquicias. Y cuando hay que presentarlo a dirección, se exporta un <b>PDF con formato y estilo</b> — nada de hojas de cálculo." },
     { k: ["credenciales", "roles", "accesos", "quien ve que", "logins", "usuarios"],
@@ -1369,7 +1369,7 @@ gtag('config', 'G-RVW79M5P7C');
     { k: ["cuanto tarda", "tiempos", "cuando empiezan", "implementacion", "arranque"],
       a: "Entre 1 y 2 semanas: la primera se diseñan escenarios y se entrenan shoppers; en la segunda ya están en campo. Los reportes llegan <b>menos de 24 horas</b> después de cada visita." },
     { k: ["precio", "costo", "cuanto cuesta", "cotizacion", "tarifa", "demo", "cotizar"],
-      a: "Cada programa se cotiza según alcance, sucursales y frecuencia. Déjanos tus datos en el <a href='registro/?tipo=empresa'>registro para empresas</a> y agendamos una demo de 20 minutos." },
+      a: "Cada programa se cotiza según alcance, sucursales y frecuencia — y cuesta menos que un cliente que se va sin avisarle por qué. Déjanos tus datos en el <a href='registro/?tipo=empresa'>registro para empresas</a> y agendamos una demo de 20 minutos." },
     { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero"],
       a: "Para ser shopper solo necesitas discreción, buena observación y estar en una zona con sucursales. <a href='registro/?tipo=shopper'>Regístrate aquí</a> y te contactamos cuando haya campañas en tu ciudad." },
     { k: ["cuanto pagan", "pago", "pagan", "honorarios", "cuanto gano"],
@@ -1383,7 +1383,7 @@ gtag('config', 'G-RVW79M5P7C');
     { k: ["sus clientes", "clientes", "para quien trabajan", "con quienes trabajan", "con quien trabajan", "que empresas", "casos de exito", "referencias", "quien los contrata", "quienes los contratan"],
       a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias — básicamente cualquier negocio que quiera medir la experiencia real de sus clientes. Por confidencialidad no publicamos nombres, pero podemos compartir casos anonimizados en una <a href='registro/?tipo=empresa'>demo</a>." },
     { k: ["que eres", "quien eres", "eres una ia", "eres un robot", "eres un bot", "asistente virtual", "con quien hablo", "eres humano", "inteligencia artificial"],
-      a: "Soy <b>The Unknown Shopper</b> y responderé tus dudas acerca de nuestros servicios, registro y plataforma. Si quieres hablar con una persona, deja tus datos en el <a href='registro/?tipo=empresa'>formulario</a>." },
+      a: "Soy el asistente de <b>The Unknown Shopper</b>: como un buen shopper, observo y reporto — no improviso. Para hablar con una persona: deja tus datos en el <a href='registro/?tipo=empresa'>formulario</a> o escribe a the@unknownshoppers.com." },
     { k: ["tu dueno", "su dueno", "el dueno", "quien te creo", "quien te hizo", "fundador", "propietario", "de quien es la empresa", "quien esta detras"],
       a: "Somos <b>The Unknown Shopper</b>, una empresa independiente de auditoría de experiencia del cliente con base en Villahermosa, Tabasco — con relaciones de más de 15 años con nuestros clientes más antiguos. Si buscas contacto con una persona: the@unknownshoppers.com." },
     { k: ["en que me ayudas", "en que puedes ayudar", "que puedes hacer", "para que sirves", "que sabes", "ayuda", "opciones", "menu"],
@@ -1391,13 +1391,15 @@ gtag('config', 'G-RVW79M5P7C');
     { k: ["camaras", "camara escondida", "graban", "grabacion", "video oculto", "espian", "microfono", "microfonos"],
       a: "Las evaluaciones se hacen con <b>observación directa del shopper</b>: la persona actúa como cliente común y documenta lo que vive. La evidencia que capturamos — fotos, geolocalización, recibos — se define campaña por campaña conforme a lo permitido. Los detalles exactos de los métodos son parte del diseño confidencial de cada programa." },
     { k: ["detectar shopper", "descubrir shopper", "cachar al shopper", "cachar shopper", "identificar shopper", "identificar mystery", "como se quien es shopper", "me estan evaluando", "me estan auditando", "quien me evaluo", "quien me audito", "quien los mando", "quien los contrato", "hay un shopper", "es un shopper", "me visito un shopper", "sospecho que es shopper"],
-      a: "No puedo compartir información sobre quién es shopper, si una evaluación está en curso o quién la solicitó — esa discreción es justamente la premisa del servicio y lo que hace que los datos sean reales." },
+      a: "Si pudiera decírselo, no sería un buen shopper. La identidad del evaluador, las evaluaciones en curso y quién las solicita son confidenciales — esa discreción es justamente lo que hace que los datos sean reales." },
+    { k: ["mi negocio esta bien", "mi negocio va bien", "mis empleados son buenos", "mis empleados son excelentes", "todo va bien", "no necesito", "no lo necesito", "mis clientes estan contentos", "mi equipo es bueno", "no tengo problemas", "atienden bien", "atendemos bien", "mi sucursal esta bien"],
+      a: "Sus empleados son excelentes. Lo sabemos porque usted siempre está… ¿verdad? Cuando quiera confirmarlo con datos y no con confianza: <a href='registro/?tipo=empresa'>agenda una demo</a>." },
     { k: ["es legal", "legalidad", "esto es legal", "espionaje", "es etico", "es correcto", "es moral"],
       a: "Sí es legal: el shopper actúa como un cliente más y documenta su propia experiencia — no hay engaño hacia el cliente ni acceso a información privada del negocio. Operamos con <a href='privacidad.html'>aviso de privacidad</a> publicado y términos claros." },
     { k: ["nombre del empleado", "datos del empleado", "quien me atendio", "quien atendio", "despedir empleado", "reporte del empleado", "datos de los evaluados"],
       a: "La información de cada evaluación solo la ven los responsables autorizados de la empresa que la solicitó, conforme a su matriz de acceso y a nuestro <a href='privacidad.html'>aviso de privacidad</a>." },
     { k: ["eres chatgpt", "eres gpt", "que modelo usas", "quien te programo", "eres inteligencia artificial", "eres ia de verdad", "eres una ia real"],
-      a: "Soy el asistente automatizado oficial del sitio de <b>The Unknown Shopper</b>: respondo con la información aprobada de la empresa, no invento respuestas. Para temas fuera de catálogo: the@unknownshoppers.com." },
+      a: "Soy el asistente oficial de <b>The Unknown Shopper</b>: respondo con la información aprobada de la empresa, no invento respuestas — esa discreción también es parte del servicio. Para temas fuera de catálogo: the@unknownshoppers.com." },
     { k: ["darme de baja", "eliminar mis datos", "borrar mis datos", "cancelar mi registro", "ya no quiero ser shopper", "quiero salir", "derechos arco", "arco", "rectificar datos", "cancelar datos"],
       a: "Puedes ejercer tus derechos <b>ARCO</b> (acceso, rectificación, cancelación u oposición) escribiendo a the@unknownshoppers.com con tu nombre completo y la solicitud. Respondemos en máximo 20 días hábiles, conforme al <a href='privacidad.html'>aviso de privacidad</a>." },
     { k: ["es gratis", "gratis", "sin costo", "cobran por preguntar", "demo gratis", "prueba gratis", "me cobran"],
@@ -1434,14 +1436,14 @@ gtag('config', 'G-RVW79M5P7C');
     }
     return best && bestScore >= 1
       ? best.a
-      : "Eso no te lo voy a contestar. Para mayor información contacta a the@unknownshoppers.com o deja tus datos en el <a href='registro/?tipo=empresa'>registro</a>.";
+      : "Esa me la reservo — de lo que sí sé, pregúnteme por mystery shopping, la plataforma, cobertura o registro. Para todo lo demás: the@unknownshoppers.com.";
   }
   function openChat() {
     chatPanel.classList.add('open');
     chatPanel.setAttribute('aria-hidden', 'false');
     if (!chatInit) {
       chatInit = true;
-      addMsg("¡Hola! Soy el asistente de <b>The Unknown Shopper</b>. Pregúntame sobre mystery shopping, la plataforma, cobertura o cómo registrarte.");
+      addMsg("¡Hola! Soy el asistente de <b>The Unknown Shopper</b> — el que le dice lo que sus clientes no le dicen. ¿Sobre qué le cuento?");
       document.getElementById('chatChips').innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
       document.getElementById('chatChips').querySelectorAll('button').forEach(b =>
         b.addEventListener('click', () => { addMsg(b.textContent, true); setTimeout(() => addMsg(answer(b.textContent)), 350); })
