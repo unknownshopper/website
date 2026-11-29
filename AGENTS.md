@@ -59,6 +59,12 @@ no prioridad; el worker-lab sigue desplegado por si se retoma.
 - **Worker panel**: `cd worker-panel && npx wrangler deploy` (secretos ya configurados).
 - **Creativos**: HTML → PNG via Chrome headless:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --screenshot=out.png --window-size=1080,1350 file://.../post-x.html`
+- **Video vertical (TikTok/Reels)**: frames HTML 1080×1920 en `ejms/video-tt/`
+  (`gen.sh` genera el set) → PNG headless → MP4 con ffmpeg (ya instalado via brew):
+  concat demuxer `list.txt` con `duration` por frame →
+  `ffmpeg -f concat -safe 0 -i list.txt -t TOTAL -vf "fps=30,format=yuv420p" -c:v libx264 -movflags +faststart out.mp4`
+  (ojo: el concat duplica la duración del último frame — recortar con `-t`).
+  La voz se agrega en TikTok con texto-a-voz.
 
 ## Datos del Sheet "Registros TUS" (18 columnas)
 
