@@ -760,8 +760,8 @@ gtag('config', 'G-RVW79M5P7C');
     <div class="chat-id">
       <img src="logoxx.png" alt="" class="chat-avatar" />
       <div>
-        <b>TUS Asistente</b>
-        <span>Mystery shopping · respuestas al instante</span>
+        <b>Lupita Insider</b>
+        <span>Asistente TUS · respuestas al instante</span>
       </div>
     </div>
     <button type="button" id="chatClose" aria-label="Cerrar chat">✕</button>
@@ -1343,7 +1343,7 @@ gtag('config', 'G-RVW79M5P7C');
   // ===== Chat asistente (base de conocimiento ampliable) =====
   const KB = [
     { k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal"],
-      a: "¡Hola! Soy el asistente de <b>The Unknown Shopper</b> — el que le dice lo que sus clientes no le dicen. Puedo contarle del mystery shopping, la plataforma de reportes, cobertura, o cómo registrarse. ¿Por dónde empezamos?" },
+      a: "¡Hola! Soy <b>Lupita Insider</b> — la que le dice lo que sus clientes no le dicen. Puedo contarle del mystery shopping, la plataforma de reportes, cobertura, o cómo registrarse. ¿Por dónde empezamos?" },
     { k: ["mystery shopper", "que es un shopper", "incognito", "comprador incognito", "cliente incognito", "cliente misterioso"],
       a: "Un <b>mystery shopper</b> es una persona capacitada que visita un negocio haciéndose pasar por un cliente común y documenta objetivamente su experiencia: tiempos, trato, cumplimiento de protocolos. El personal nunca sabe que está siendo evaluado, así que los datos reflejan la operación real." },
     { k: ["como funciona", "proceso", "metodologia", "como trabajan", "pasos"],
@@ -1383,7 +1383,9 @@ gtag('config', 'G-RVW79M5P7C');
     { k: ["sus clientes", "clientes", "para quien trabajan", "con quienes trabajan", "con quien trabajan", "que empresas", "casos de exito", "referencias", "quien los contrata", "quienes los contratan"],
       a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias — básicamente cualquier negocio que quiera medir la experiencia real de sus clientes. Por confidencialidad no publicamos nombres, pero podemos compartir casos anonimizados en una <a href='registro/?tipo=empresa'>demo</a>." },
     { k: ["que eres", "quien eres", "eres una ia", "eres un robot", "eres un bot", "asistente virtual", "con quien hablo", "eres humano", "inteligencia artificial"],
-      a: "Soy el asistente de <b>The Unknown Shopper</b>: como un buen shopper, observo y reporto — no improviso. Para hablar con una persona: deja tus datos en el <a href='registro/?tipo=empresa'>formulario</a> o escribe a the@unknownshoppers.com." },
+      a: "Soy <b>Lupita Insider</b>, la asistente de <b>The Unknown Shopper</b>: los Incógnitos andan en campo visitando sucursales; yo me quedo aquí contándote lo que reportan — sin improvisar. Para hablar con una persona: <a href='registro/?tipo=empresa'>formulario</a> o the@unknownshoppers.com." },
+    { k: ["lupita", "insider", "quien es lupita", "lupita insider", "como te llamas", "tu nombre"],
+      a: "<b>Lupita Insider</b>, para servirle — de lupa (la que mira de cerca) y de insider (la que está adentro). Los de campo son los Shoppers Incógnito; yo soy la que les platica lo que vieron." },
     { k: ["tu dueno", "su dueno", "el dueno", "quien te creo", "quien te hizo", "fundador", "propietario", "de quien es la empresa", "quien esta detras"],
       a: "Somos <b>The Unknown Shopper</b>, una empresa independiente de auditoría de experiencia del cliente con base en Villahermosa, Tabasco — con relaciones de más de 15 años con nuestros clientes más antiguos. Si buscas contacto con una persona: the@unknownshoppers.com." },
     { k: ["en que me ayudas", "en que puedes ayudar", "que puedes hacer", "para que sirves", "que sabes", "ayuda", "opciones", "menu"],
@@ -1399,7 +1401,7 @@ gtag('config', 'G-RVW79M5P7C');
     { k: ["nombre del empleado", "datos del empleado", "quien me atendio", "quien atendio", "despedir empleado", "reporte del empleado", "datos de los evaluados"],
       a: "La información de cada evaluación solo la ven los responsables autorizados de la empresa que la solicitó, conforme a su matriz de acceso y a nuestro <a href='privacidad.html'>aviso de privacidad</a>." },
     { k: ["eres chatgpt", "eres gpt", "que modelo usas", "quien te programo", "eres inteligencia artificial", "eres ia de verdad", "eres una ia real"],
-      a: "Soy el asistente oficial de <b>The Unknown Shopper</b>: respondo con la información aprobada de la empresa, no invento respuestas — esa discreción también es parte del servicio. Para temas fuera de catálogo: the@unknownshoppers.com." },
+      a: "Soy <b>Lupita Insider</b>, la asistente oficial de <b>The Unknown Shopper</b>: respondo con la información aprobada de la empresa, no invento respuestas — esa discreción también es parte del servicio. Para temas fuera de catálogo: the@unknownshoppers.com." },
     { k: ["darme de baja", "eliminar mis datos", "borrar mis datos", "cancelar mi registro", "ya no quiero ser shopper", "quiero salir", "derechos arco", "arco", "rectificar datos", "cancelar datos"],
       a: "Puedes ejercer tus derechos <b>ARCO</b> (acceso, rectificación, cancelación u oposición) escribiendo a the@unknownshoppers.com con tu nombre completo y la solicitud. Respondemos en máximo 20 días hábiles, conforme al <a href='privacidad.html'>aviso de privacidad</a>." },
     { k: ["es gratis", "gratis", "sin costo", "cobran por preguntar", "demo gratis", "prueba gratis", "me cobran"],
@@ -1443,7 +1445,7 @@ gtag('config', 'G-RVW79M5P7C');
     chatPanel.setAttribute('aria-hidden', 'false');
     if (!chatInit) {
       chatInit = true;
-      addMsg("¡Hola! Soy el asistente de <b>The Unknown Shopper</b> — el que le dice lo que sus clientes no le dicen. ¿Sobre qué le cuento?");
+      addMsg("¡Hola! Soy <b>Lupita Insider</b> — la que le dice lo que sus clientes no le dicen. ¿Sobre qué le cuento?");
       document.getElementById('chatChips').innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
       document.getElementById('chatChips').querySelectorAll('button').forEach(b =>
         b.addEventListener('click', () => { addMsg(b.textContent, true); setTimeout(() => addMsg(answer(b.textContent)), 350); })
