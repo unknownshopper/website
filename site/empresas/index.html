@@ -1,19 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Evaluación para empresas — The Unknown Shopper</title>
-  <meta name="description" content="Solicita una evaluación mystery shopper para tu empresa.">
-  <link rel="canonical" href="https://unknownshoppers.com/registro/">
-  <meta http-equiv="refresh" content="0;url=/registro/?tipo=empresa">
-  <script>
-    var p = new URLSearchParams(location.search);
-    p.set("tipo", "empresa");
-    location.replace("/registro/?" + p.toString());
-  </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para empresas — The Unknown Shopper | Evaluación incógnita en Tabasco</title>
+<meta name="description" content="Auditamos los dos frentes que deciden si su publicidad se convierte en venta: su pauta en Google y Meta, y la atención de su equipo en piso. Evaluación incógnita con evidencia real." />
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:title" content="The Unknown Shopper — Soluciones para empresas" />
+<meta property="og:description" content="Evaluación incógnita, optimización de pauta y capacitación de equipos. Datos reales, no suposiciones." />
+<meta property="og:image" content="https://unknownshoppers.com/og-cover.png" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f6fb; --bg-2: #eceef7; --card: #ffffff;
+    --text: #0f172a; --muted: #5b6478;
+    --accent: #2563eb; --accent-2: #1e40af; --cyan: #0d9ec4;
+    --navy: #0a1e3f; --line: #e2e6f0; --wa: #25d366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; line-height: 1.15; letter-spacing: -.02em; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  img, video { max-width: 100%; display: block; }
+
+  /* topbar */
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(246,246,251,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { height: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; font: 600 15px 'Inter'; padding: 13px 22px; border-radius: 12px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-wa { background: var(--wa); color: #062b12; box-shadow: 0 8px 22px rgba(37,211,102,.28); }
+  .btn-acc { background: linear-gradient(100deg, #2563eb 0%, #3b82f6 45%, #0d9ec4 100%); color: #fff; box-shadow: 0 8px 22px rgba(37,99,235,.28); }
+  .btn-ghost { background: #fff; color: var(--accent); border: 1.5px solid var(--line); }
+  .btn.sm { padding: 9px 16px; font-size: 13.5px; }
+  .btn svg { flex: none; }
+
+  /* hero */
+  .hero { padding: 66px 0 30px; }
+  .kicker { display: inline-block; font: 600 12.5px 'Space Grotesk'; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: rgba(37,99,235,.09); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 50px); max-width: 16ch; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.sub { margin: 18px 0 26px; font-size: clamp(15.5px, 2vw, 18px); color: var(--muted); max-width: 56ch; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .video-card { margin-top: 40px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(10,30,63,.35); background: var(--navy); }
+  .video-card video { width: 100%; aspect-ratio: 16/9; }
+
+  /* secciones */
+  section { padding: 58px 0; }
+  .sec-k { font: 600 12px 'Space Grotesk'; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+  .sec-h { font-size: clamp(24px, 3.6vw, 36px); max-width: 24ch; margin-bottom: 14px; }
+  .sec-p { color: var(--muted); max-width: 62ch; }
+
+  .frentes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+  .frente { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; position: relative; overflow: hidden; }
+  .frente::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+  .frente .num { font: 700 13px 'Space Grotesk'; color: var(--cyan); letter-spacing: .1em; }
+  .frente h3 { font-size: 20px; margin: 8px 0 10px; }
+  .frente p { font-size: 14.5px; color: var(--muted); }
+  .frente ul { margin: 14px 0 0 18px; font-size: 14px; color: var(--muted); }
+  .frente li { margin-bottom: 6px; }
+
+  .entrega { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .item .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: rgba(13,158,196,.1); font-size: 19px; margin-bottom: 12px; }
+  .item h3 { font-size: 15.5px; margin-bottom: 6px; }
+  .item p { font-size: 13.5px; color: var(--muted); }
+
+  /* banda cita */
+  .banda { background: var(--navy); color: #e6edf9; border-radius: 22px; padding: 44px 38px; margin: 10px 0; }
+  .banda h2 { color: #fff; font-size: clamp(21px, 3vw, 30px); max-width: 30ch; }
+  .banda p { color: #9fb3d1; margin-top: 12px; max-width: 60ch; font-size: 15px; }
+
+  /* form */
+  .lead-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px; box-shadow: 0 24px 60px -30px rgba(10,30,63,.28); }
+  .lead-card h2 { font-size: clamp(22px, 3vw, 30px); }
+  .lead-card > p { color: var(--muted); margin: 10px 0 24px; font-size: 15px; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fgrid .full { grid-column: 1 / -1; }
+  label.fl { display: block; font: 600 12.5px 'Inter'; color: var(--muted); margin-bottom: 6px; }
+  input, textarea { width: 100%; font: 400 15px 'Inter'; color: var(--text); background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 12px 14px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--muted); }
+  .consent input { width: auto; margin-top: 3px; }
+  .consent a { color: var(--accent); }
+  .form-foot { display: flex; align-items: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+  .form-foot .alt { font-size: 13.5px; color: var(--muted); }
+  .form-foot .alt a { color: var(--wa); font-weight: 600; text-decoration: none; }
+  .msg { margin-top: 16px; font-size: 14px; font-weight: 600; display: none; }
+  .msg.ok { color: #15803d; display: block; }
+  .msg.err { color: #b91c1c; display: block; }
+  .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; pointer-events: none; }
+
+  footer { padding: 26px 0 90px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* FAB whatsapp */
+  .fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--wa); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(37,211,102,.4); text-decoration: none; }
+  .fab:hover { transform: scale(1.06); }
+
+  @media (max-width: 760px) {
+    .frentes, .fgrid { grid-template-columns: 1fr; }
+    .entrega { grid-template-columns: 1fr 1fr; }
+    .hero { padding-top: 44px; }
+    .lead-card { padding: 24px 20px; }
+    .banda { padding: 30px 22px; }
+  }
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1178135964818871');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1178135964818871&ev=PageView&noscript=1"/></noscript>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18545525875"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18545525875');
+gtag('config', 'G-RVW79M5P7C');
+</script>
 </head>
 <body>
-  <p>Redirigiendo al formulario para empresas… <a href="/registro/?tipo=empresa">continuar</a></p>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/tusxx.png" alt="The Unknown Shopper" />
+    </a>
+    <a class="btn btn-wa sm js-wa" href="#" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Para empresas · Tabasco</span>
+    <h1>Usted ya pagó por que ese cliente llegara. <em>¿Su piso lo está convirtiendo?</em></h1>
+    <p class="sub">Auditamos los dos frentes que deciden si su publicidad termina en venta: su pauta en Google y Meta, y la atención de su equipo en el punto de venta.</p>
+    <div class="cta-row">
+      <a class="btn btn-acc" href="#evaluacion">Solicitar evaluación</a>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablar por WhatsApp
+      </a>
+    </div>
+    <div class="video-card">
+      <video src="/assets/tus-2frentes.mp4" controls playsinline preload="metadata" poster=""></video>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-k">El diagnóstico</div>
+    <h2 class="sec-h">Si las ventas están planas, son dos frentes — no uno</h2>
+    <div class="frentes">
+      <div class="frente">
+        <div class="num">FRENTE 01</div>
+        <h3>Redes — lo estratégico</h3>
+        <p>Su negocio paga por cada click. Si la pauta está mal configurada, está comprando visitas que nunca iban a convertir.</p>
+        <ul>
+          <li>Auditoría de campañas en Google Ads y Meta</li>
+          <li>Objetivos, audiencias y contenido que convierte</li>
+          <li>Optimización con su autorización, nada a ciegas</li>
+        </ul>
+      </div>
+      <div class="frente">
+        <div class="num">FRENTE 02</div>
+        <h3>Capital humano — la ejecución</h3>
+        <p>Cuando el cliente llega, el mostrador decide si la pauta valió algo. Medimos lo que nadie está viendo.</p>
+        <ul>
+          <li>Evaluaciones incógnitas con evidencia real</li>
+          <li>Atención, oferta de promociones, segundo esfuerzo</li>
+          <li>Capacitación a su equipo según los hallazgos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">Qué recibe</div>
+    <h2 class="sec-h">Cada evaluación termina en acciones, no solo en fotos</h2>
+    <div class="entrega">
+      <div class="item">
+        <div class="ico">🕵️</div>
+        <h3>Evaluación incógnita</h3>
+        <p>Un evaluador entrenado vive la experiencia real de sus clientes, sin avisar.</p>
+      </div>
+      <div class="item">
+        <div class="ico">📸</div>
+        <h3>Evidencia real</h3>
+        <p>Fotos, audio y tiempos medidos — lo que pasó, no lo que se reporta.</p>
+      </div>
+      <div class="item">
+        <div class="ico">⚡</div>
+        <h3>Reporte en 24 horas</h3>
+        <p>Hallazgos ordenados por impacto: qué le está costando ventas hoy.</p>
+      </div>
+      <div class="item">
+        <div class="ico">🎯</div>
+        <h3>Propuestas concretas</h3>
+        <p>Cada reporte incluye acciones: capacitación, ajuste de pauta, proceso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="banda">
+      <h2>"El embudo no se rompe en un punto — se rompe donde nadie está midiendo."</h2>
+      <p>Primero medimos. Después corregimos con usted: pauta, piso y equipo. Y volvemos a medir para demostrar el cambio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="evaluacion" style="padding-top:0">
+  <div class="wrap">
+    <div class="lead-card">
+      <div class="sec-k">Empiece hoy</div>
+      <h2>Solicite una evaluación de su operación</h2>
+      <p>Tres datos y le contactamos el mismo día. O escríbanos directo por WhatsApp.</p>
+      <form id="leadForm" novalidate>
+        <div class="fgrid">
+          <div>
+            <label class="fl" for="fNombre">Su nombre</label>
+            <input id="fNombre" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required />
+          </div>
+          <div>
+            <label class="fl" for="fEmpresa">Empresa</label>
+            <input id="fEmpresa" name="empresa" autocomplete="organization" placeholder="Nombre de su negocio" required />
+          </div>
+          <div class="full">
+            <label class="fl" for="fTel">WhatsApp / teléfono</label>
+            <input id="fTel" name="telefono" type="tel" autocomplete="tel" placeholder="+52 ..." required />
+          </div>
+          <div class="full">
+            <label class="fl" for="fNotas">¿Qué le preocupa de su operación? <span style="font-weight:400">(opcional)</span></label>
+            <textarea id="fNotas" name="notas" rows="2" placeholder="Ej. La pauta no convierte, el equipo no ofrece promociones…"></textarea>
+          </div>
+          <div class="full consent">
+            <input type="checkbox" id="fConsent" required />
+            <label for="fConsent">Acepto el <a href="/privacidad.html" target="_blank">aviso de privacidad</a> y ser contactado por The Unknown Shopper.</label>
+          </div>
+          <input type="text" name="empresa_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-acc" type="submit" id="btnSend">Solicitar evaluación</button>
+          <span class="alt">o mejor, directo: <a class="js-wa" href="#" target="_blank" rel="noopener">WhatsApp →</a></span>
+        </div>
+        <p class="msg" id="formMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> The Unknown Shopper · Villahermosa, Tabasco</span>
+    <span>
+      <a href="/">Inicio</a> ·
+      <a href="/privacidad.html">Privacidad</a> ·
+      <a href="/terminos.html">Términos</a>
+    </span>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#062b12"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
+
+const qs = new URLSearchParams(location.search);
+const CAMP = qs.get("c") || "organico";
+
+// WhatsApp: número TUS + mensaje con campaña
+const WA_MSG = "Hola, vi el anuncio de The Unknown Shopper y quiero una evaluación para mi empresa.";
+const WA_URL = "https://wa.me/529322010082?text=" + encodeURIComponent(WA_MSG);
+document.querySelectorAll(".js-wa").forEach(a => {
+  a.href = WA_URL;
+  a.addEventListener("click", () => {
+    if (window.gtag) gtag("event", "contact", { method: "whatsapp", campania: CAMP });
+    if (window.fbq) fbq("track", "Contact");
+  });
+});
+
+// Form corto → mismo Apps Script del registro
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbw0QxwdJpebcBlXQsuMzuz39LVknuA1Ty8QoQecbwnhPbpsST_ACsosPYbbOZ8Nzjowdw/exec";
+const form = $("leadForm"), msg = $("formMsg"), btn = $("btnSend");
+
+function show(cls, txt) { msg.className = "msg " + cls; msg.textContent = txt; }
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form).entries());
+  if (d.empresa_web?.trim()) return; // honeypot
+  if (!d.nombre?.trim() || !d.empresa?.trim() || !d.telefono?.trim()) {
+    show("err", "Complete nombre, empresa y teléfono."); return;
+  }
+  if (!d.consent) { show("err", "Debe aceptar el aviso de privacidad."); return; }
+
+  btn.disabled = true; btn.textContent = "Enviando…";
+  const payload = {
+    token: "tus-reg-2026", tipo: "empresa",
+    nombre: d.nombre.trim(), empresa: d.empresa.trim(),
+    telefono: d.telefono.trim(), email: "", ciudad: "",
+    contacto_preferido: "WhatsApp", notas: (d.notas || "").trim(),
+    campana: CAMP, origen: "landing-empresas"
+  };
+  try {
+    await fetch(SHEET_ENDPOINT, {
+      method: "POST", mode: "no-cors",
+      body: JSON.stringify(payload)
+    });
+    if (window.gtag) {
+      gtag("event", "generate_lead", { content_name: "empresa-landing" });
+      gtag("event", "conversion", { send_to: "AW-18545525875/guyiCOiMvbodEPCImYtF" });
+    }
+    if (window.fbq) fbq("track", "CompleteRegistration");
+    form.reset();
+    show("ok", "Recibido — le contactamos hoy mismo. Si prefiere, también puede abrirnos WhatsApp ahora.");
+  } catch (err) {
+    show("err", "No se pudo enviar. Intente por WhatsApp, por favor.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Solicitar evaluación";
+  }
+});
+</script>
 </body>
 </html>
