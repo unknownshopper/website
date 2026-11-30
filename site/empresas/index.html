@@ -240,7 +240,7 @@ gtag('config', 'G-RVW79M5P7C');
     <div class="sec-head reveal">
       <span class="sec-tag">Empiece hoy</span>
       <h2>Solicite una <span style="background:linear-gradient(100deg,#2563eb,#0d9ec4);-webkit-background-clip:text;background-clip:text;color:transparent">evaluación</span> de su operación</h2>
-      <p>Tres datos y le contactamos el mismo día. O escríbanos directo por WhatsApp.</p>
+      <p>Cuatro datos y le contactamos el mismo día. O escríbanos directo por WhatsApp.</p>
     </div>
     <div class="lead-card reveal" style="max-width:760px;margin:0 auto">
       <form id="leadForm" novalidate>
@@ -253,9 +253,13 @@ gtag('config', 'G-RVW79M5P7C');
             <label class="fl" for="fEmpresa">Empresa</label>
             <input id="fEmpresa" name="empresa" autocomplete="organization" placeholder="Nombre de su negocio" required />
           </div>
-          <div class="full">
+          <div>
             <label class="fl" for="fTel">WhatsApp / teléfono</label>
             <input id="fTel" name="telefono" type="tel" autocomplete="tel" placeholder="+52 ..." required />
+          </div>
+          <div>
+            <label class="fl" for="fEmail">Correo</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="sucorreo@empresa.com" required />
           </div>
           <div class="full">
             <label class="fl" for="fNotas">¿Qué le preocupa de su operación? <span style="font-weight:400">(opcional)</span></label>
@@ -450,8 +454,11 @@ form.addEventListener("submit", async e => {
   if (d.empresa_web?.trim()) {
     form.reset(); show("ok", "¡Listo! Recibimos su solicitud."); return;
   }
-  if (!d.nombre?.trim() || !d.empresa?.trim() || !d.telefono?.trim()) {
-    show("err", "Complete nombre, empresa y teléfono."); return;
+  if (!d.nombre?.trim() || !d.empresa?.trim() || !d.telefono?.trim() || !d.email?.trim()) {
+    show("err", "Complete nombre, empresa, teléfono y correo."); return;
+  }
+  if (d.email.trim().indexOf("@") < 0) {
+    show("err", "Revise el correo — parece incompleto."); return;
   }
   if (!d.consent) { show("err", "Debe aceptar el aviso de privacidad."); return; }
 
@@ -459,7 +466,7 @@ form.addEventListener("submit", async e => {
   const payload = {
     token: "tus-reg-2026", tipo: "empresa",
     nombre: d.nombre.trim(), empresa: d.empresa.trim(),
-    telefono: d.telefono.trim(), email: "", ciudad: "",
+    telefono: d.telefono.trim(), email: d.email.trim(), ciudad: "",
     contacto_preferido: "WhatsApp", notas: (d.notas || "").trim(),
     campana: CAMP, origen: "landing-empresas"
   };
