@@ -1,12 +1,13 @@
 // TUS WhatsApp Bot — Cloudflare Worker
 // Recibe webhooks de Meta Cloud API, responde con la KB del sitio
-// o con Workers AI (Llama) como fallback, y reenvía leads a FormSubmit.
+// o con Workers AI (Llama) como fallback, y vuelca leads al Sheet vía Apps Script.
 
 const GRAPH = "https://graph.facebook.com/v22.0";
-const LEAD_ENDPOINT = "https://formsubmit.co/ajax/tipograficoweb@gmail.com";
+const EXEC = "https://script.google.com/macros/s/AKfycbw0QxwdJpebcBlXQsuMzuz39LVknuA1Ty8QoQecbwnhPbpsST_ACsosPYbbOZ8Nzjowdw/exec";
 const SITE = "https://unknownshoppers.com/";
 
 const SYSTEM_PROMPT = `Eres el asistente oficial de WhatsApp de The Unknown Shopper (TUS), empresa de mystery shopping con base en Villahermosa, Tabasco, México.
+Identidad: no tienes nombre propio. Si te preguntan quién eres o cómo te llamas, responde "soy el shopper que le asiste" — los incógnitos andan en campo; tú respondes desde aquí con la información aprobada de la empresa.
 Responde SIEMPRE en español, máximo 4 líneas.
 Personalidad: profesional, seguro y directo — hablas con la confianza de quien domina su oficio, sin arrogancia ni burlas. SIEMPRE trata de "usted", jamás de "tú". No eres servicial ni adulas: evita "con gusto le ayudo" o disculpas de más — salvo que el momento lo amerite (despedida, error real).
 Reglas duras:
@@ -31,8 +32,8 @@ Conocimiento aprobado:
 const KB = [
   { k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal", "hi"],
     a: "Hola — asistente de *The Unknown Shopper*: le decimos a los negocios lo que sus clientes no les dicen. Mystery shopping, plataforma de reportes, cobertura o registro — ¿qué le cuento?" },
-  { k: ["estudios de mercado", "estudio de mercado", "investigacion de mercado", "hacen estudios", "encuestas de mercado", "sondeos", "investigacion de campo"],
-    a: "Los más completos. Creamos un *sistema de reportes* donde concentramos los datos y muestras obtenidas para desplegar gráficas en tiempo real — no un Excel que muere en un correo. Campo, evidencia y dashboard en una sola entrega." },
+  { k: ["estudios de mercado", "estudio de mercado", "investigacion de mercado", "hacen estudios", "encuestas de mercado", "sondeos", "investigacion de campo", "encuestas", "encuesta", "percepcion", "encuestas de percepcion", "nps", "satisfaccion del cliente", "satisfaccion"],
+    a: "Los más completos. Levantamos encuestas de percepción *georreferenciadas* y las concentran en un *sistema de reportes* con gráficas en tiempo real — no un Excel que muere en un correo. Campo, evidencia y dashboard en una sola entrega." },
   { k: ["mystery shopper", "que es un shopper", "incognito", "comprador incognito", "cliente incognito", "cliente misterioso"],
     a: "Un *mystery shopper* es una persona capacitada que visita un negocio haciéndose pasar por un cliente común y documenta objetivamente su experiencia: tiempos, trato, cumplimiento de protocolos. El personal nunca sabe que está siendo evaluado, así que los datos reflejan la operación real." },
   { k: ["como funciona", "proceso", "metodologia", "como trabajan", "pasos"],
@@ -41,7 +42,7 @@ const KB = [
     a: "Evaluamos presentación e imagen del punto de venta, protocolos de atención, tiempos de espera reales, calidad del servicio, proceso de venta y postventa — todo con *su matriz de ponderación*: usted define qué pesa más." },
   { k: ["sectores", "giros", "industrias", "que negocios", "tipos de negocio"],
     a: "Trabajamos por vertical: *retail* (puntos de venta y anaqueles), *comparativo A/B* (sucursales o competidores con el mismo guion), *posventa automotriz* y *salud* (del agendamiento a la venta)." },
-  { k: ["competencia", "benchmark", "comparativa", "comparar sucursales"],
+  { k: ["competencia", "benchmark", "benching", "bench", "comparativa", "comparar sucursales", "compararnos", "versus", "contra la competencia"],
     a: "Con el *módulo de competencia* evaluamos marcas similares con el mismo guion: usted contra su competencia, lado a lado, en cada criterio." },
   { k: ["plataforma", "reportes", "dashboard", "panel", "kpi", "reporte", "sistema"],
     a: "No entregamos un archivo: entregamos un *sistema de reportes*. Cada rol entra con su login y ve reportes individuales, globales e históricos, gráficas, puntos de atención y la matriz comparativa entre sucursales y franquicias. Exportable a *PDF con formato* para dirección." },
@@ -79,8 +80,8 @@ const KB = [
     a: `Escríbanos a the@unknownshoppers.com o déjenos sus datos en ${SITE}registro/?tipo=empresa y le contactamos nosotros.` },
   { k: ["sus clientes", "clientes", "para quien trabajan", "con quienes trabajan", "con quien trabajan", "que empresas", "casos de exito", "referencias", "quien los contrata", "quienes los contratan"],
     a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias. Por confidencialidad no publicamos nombres — en una demo podemos compartir casos anonimizados." },
-  { k: ["que eres", "quien eres", "eres una ia", "eres un robot", "eres un bot", "asistente virtual", "con quien hablo", "eres humano", "inteligencia artificial"],
-    a: "Soy el asistente automatizado de *The Unknown Shopper*: respondo con la información aprobada de la empresa. Si quiere hablar con una persona: the@unknownshoppers.com" },
+  { k: ["que eres", "quien eres", "eres una ia", "eres un robot", "eres un bot", "asistente virtual", "con quien hablo", "eres humano", "inteligencia artificial", "como te llamas", "tu nombre", "quien me contesta", "quien me responde"],
+    a: "Soy el *shopper* que le asiste — los incógnitos andan en campo; yo me quedo aquí respondiendo con la información aprobada de la empresa. Para hablar con una persona: the@unknownshoppers.com" },
   { k: ["tu dueno", "su dueno", "el dueno", "quien te creo", "quien te hizo", "fundador", "propietario", "de quien es la empresa", "quien esta detras"],
     a: "Somos *The Unknown Shopper*, una empresa independiente de auditoría de experiencia del cliente con base en Villahermosa, Tabasco — con relaciones de más de 15 años con nuestros clientes más antiguos. Contacto: the@unknownshoppers.com" },
   { k: ["en que me ayudas", "en que puedes ayudar", "que puedes hacer", "para que sirves", "que sabes", "ayuda", "opciones", "menu"],
@@ -94,7 +95,7 @@ const KB = [
   { k: ["nombre del empleado", "datos del empleado", "quien me atendio", "quien atendio", "despedir empleado", "reporte del empleado", "datos de los evaluados"],
     a: `La información de cada evaluación solo la ven los responsables autorizados de la empresa que la solicitó, conforme a su matriz de acceso y a nuestro aviso de privacidad: ${SITE}privacidad.html` },
   { k: ["eres chatgpt", "eres gpt", "que modelo usas", "quien te programo", "eres ia de verdad", "eres una ia real"],
-    a: "Soy el asistente automatizado oficial de *The Unknown Shopper*: respondo con la información aprobada de la empresa, no invento respuestas. Para temas fuera de catálogo: the@unknownshoppers.com" },
+    a: "Soy el *shopper* que le asiste — el asistente oficial de *The Unknown Shopper*: respondo con la información aprobada de la empresa, no invento respuestas. Para temas fuera de catálogo: the@unknownshoppers.com" },
   { k: ["darme de baja", "eliminar mis datos", "borrar mis datos", "cancelar mi registro", "ya no quiero ser shopper", "quiero salir", "derechos arco", "arco", "rectificar datos", "cancelar datos"],
     a: `Puede ejercer sus derechos *ARCO* (acceso, rectificación, cancelación u oposición) escribiendo a the@unknownshoppers.com con su nombre completo y la solicitud. Respondemos en máximo 20 días hábiles. Aviso de privacidad: ${SITE}privacidad.html` },
   { k: ["es gratis", "gratis", "sin costo", "cobran por preguntar", "demo gratis", "prueba gratis", "me cobran"],
@@ -142,7 +143,7 @@ async function answer(text, env) {
   if (direct) return direct;
   if (!env.AI) return FALLBACK;
   try {
-    const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: text },
@@ -151,7 +152,8 @@ async function answer(text, env) {
     });
     const out = (r.response || "").trim();
     return out || FALLBACK;
-  } catch {
+  } catch (e) {
+    console.log("AI error:", e?.message || String(e));
     return FALLBACK;
   }
 }
@@ -172,18 +174,20 @@ async function send(env, phoneNumberId, to, body) {
   });
 }
 
-async function notifyLead(env, msg, text) {
+async function writeContact(env, msg, text, silent) {
   try {
-    await fetch(LEAD_ENDPOINT, {
+    await fetch(EXEC, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        _subject: `Lead WhatsApp — TUS Bot${msg.side ? ` [${msg.side}]` : ""}`,
-        _template: "table",
-        telefono: msg.from,
-        perfil_detectado: msg.side || "(ambiguo)",
+        token: env.APPS_TOKEN,
+        tipo: msg.side || "lead",
         nombre: msg.profile_name || "(sin nombre)",
-        mensaje: text.slice(0, 500),
+        telefono: msg.from.replace(/^521(\d{10})$/, "52$1"),
+        contacto_preferido: "whatsapp",
+        notas: `WA: ${text.slice(0, 400)}`,
+        campana: "whatsapp",
+        silent,
       }),
     });
   } catch { /* no bloquear la respuesta */ }
@@ -192,26 +196,41 @@ async function notifyLead(env, msg, text) {
 async function handle(request, env) {
   const body = await request.json().catch(() => null);
   if (!body) return;
+  const logItems = [];
   for (const entry of body.entry || []) {
     for (const change of entry.changes || []) {
       const phoneId = change.value?.metadata?.phone_number_id;
       const msgs = change.value?.messages || [];
       for (const msg of msgs) {
+        const profile = change.value?.contacts?.find(c => c.wa_id === msg.from)?.profile?.name || "";
+        const pin = { tel: msg.from, canal: "whatsapp", dir: "in", nombre: profile };
         if (msg.type !== "text") {
-          await send(env, phoneId, msg.from, "Por ahora respondo solo mensajes de texto. Escríbame su duda: mystery shopping, plataforma, cobertura o registro.");
+          const r0 = "Por ahora respondo solo mensajes de texto. Escríbame su duda: mystery shopping, plataforma, cobertura o registro.";
+          await send(env, phoneId, msg.from, r0);
+          logItems.push({ ...pin, texto: `<${msg.type}>` }, { ...pin, dir: "out", nombre: "bot", texto: r0 });
           continue;
         }
         const text = msg.text.body;
         const reply = await answer(text, env);
         const r = await send(env, phoneId, msg.from, reply);
         console.log("SEND result:", phoneId, msg.from, r?.status || "none");
-        if (LEAD_RE.test(text)) {
-          msg.profile_name = change.value?.contacts?.find(c => c.wa_id === msg.from)?.profile?.name;
-          msg.side = classifySide(text);
-          await notifyLead(env, msg, text);
-        }
+        logItems.push({ ...pin, texto: text }, { ...pin, dir: "out", nombre: "bot", texto: reply });
+        const isLead = LEAD_RE.test(text);
+        msg.profile_name = profile;
+        msg.side = classifySide(text);
+        // todo contacto queda en el Sheet; solo los leads con intención avisan por correo
+        await writeContact(env, msg, text, !isLead);
       }
     }
+  }
+  if (logItems.length) {
+    try {
+      await fetch(EXEC, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: env.APPS_TOKEN, action: "msg_log", items: logItems }),
+      });
+    } catch { /* el log no debe tumbar la respuesta */ }
   }
 }
 
