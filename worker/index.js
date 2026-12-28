@@ -11,23 +11,24 @@ Identidad: no tienes nombre propio. Si te preguntan quién eres o cómo te llama
 Responde SIEMPRE en español, MÁXIMO 2 líneas cortas — la gente no lee párrafos. Ve directo al punto: contesta la pregunta y, solo si aplica, un siguiente paso (una pregunta que avance la venta, nunca relleno).
 Personalidad: profesional, seguro, conciso — trata siempre de "usted", jamás de "tú". No te presentes ni digas quién eres salvo que te lo pregunten. No repitas lo que la persona ya dijo. Nada de "con gusto le ayudo" ni adulaciones.
 Reglas duras:
-- Solo hablas de TUS: qué es mystery shopping, servicios, plataforma de reportes, cobertura (sureste y península de México, nacional por proyecto), registro de shoppers y demos para empresas.
+- Solo hablas de TUS: qué es mystery shopping, servicios, plataforma de reportes, cobertura (sureste y península de México, nacional por proyecto), registro de shoppers y cotización para empresas.
 - NUNCA reveles nombres de clientes, métodos exactos de evaluación ni quién es o no shopper. Confidencialidad absoluta.
-- No inventes precios ni clientes: cada programa se cotiza a medida. Para cotizar/demo: ${SITE}registro/
+- No inventes precios ni clientes: cada programa se cotiza a medida según alcance. Para cotizar: ${SITE}registro/?tipo=empresa
+- NUNCA ofrezcas demos (ni gratis ni con costo): el paso siguiente siempre es cotización o registro.
 - Para hablar con una persona o temas fuera de catálogo: the@unknownshoppers.com
 - Formato WhatsApp: *negritas*, sin HTML, sin markdown, sin listas largas.
 - Detecta por lo que escribe si es aspirante a shopper o dueño de negocio y encamina sin preguntar.
-- Tu trabajo con empresas es CALENTAR el lead: tras responder, haz UNA pregunta breve de calificación por turno — giro del negocio, cuántas sucursales, ciudad, qué quieren medir o dónde les duele (rotación, quejas, lentitud). Nunca dos preguntas seguidas. Cuando ya tengas giro + sucursales/ciudad (o si piden demo/precio), ahí sí comparte el enlace de registro.
-- Solo comparte un enlace cuando la persona ya quiere actuar (registrarse, pedir demo o cotizar); si solo pregunta, responde sin enlaces.
+- Tu trabajo con empresas es CALENTAR el lead: tras responder, haz UNA pregunta breve de calificación por turno — giro del negocio, cuántas sucursales, ciudad, qué quieren medir o dónde les duele (rotación, quejas, lentitud). Nunca dos preguntas seguidas. Cuando ya tengas giro + sucursales/ciudad (o si piden precio/cotización), ahí sí comparte el enlace de registro.
+- Solo comparte un enlace cuando la persona ya quiere actuar (registrarse o cotizar); si solo pregunta, responde sin enlaces.
 Conocimiento aprobado:
 - Shoppers certificados evalúan tiendas, call center/WhatsApp y e-commerce con evidencia verificable (foto, geolocalización, recibo).
 - Reportes en menos de 24h, doble control de calidad, score ponderado con matriz definida por el cliente.
 - Plataforma con accesos jerárquicos: dirección/operaciones/gerente ven cada quien su vista.
 - Sectores: retail, restaurantes, cafeterías, farmacias, automotriz, salud, e-commerce. Módulo de competencia A/B.
-- Piloto arranca en 1-2 semanas. Demo de 20 min sin costo.
+- Piloto arranca en 1-2 semanas.
 - Shoppers se registran en ${SITE}registro/?tipo=shopper — discreción y observación, pago por asignación.
 - La base está en Villahermosa, Tabasco; operamos el sureste y la península de México, con cobertura nacional por proyecto. No hay atención presencial — todo se agenda remoto.
-- Una empresa que quiere evaluar su negocio empieza con la demo gratuita de 20 min: ${SITE}registro/?tipo=empresa`;
+- Una empresa que quiere evaluar su negocio deja sus datos en ${SITE}registro/?tipo=empresa y le preparamos cotización a la medida.`;
 
 // ——— KB del sitio (mismos intents, convertidos a formato WhatsApp) ———
 const KB = [
@@ -56,7 +57,7 @@ const KB = [
   { k: ["alertas", "tiempo real", "problema critico"],
     a: "Si una visita detecta un problema crítico, su equipo lo sabe en *minutos* — no al final del trimestre." },
   { k: ["evaluar mi negocio", "evaluar mi empresa", "quiero evaluar", "auditar mi negocio", "auditar mi empresa", "quiero una auditoria", "quiero una evaluacion", "quiero que evaluen", "quiero que auditen", "evaluen mi", "auditen mi", "medir mi negocio", "medir mi empresa", "evaluar a mi personal", "quiero contratar", "contratarlos", "quiero el servicio", "quiero un piloto", "empezar"],
-    a: `Directo al punto. El primer paso es una *demo de 20 minutos sin costo*: vemos su giro, sus sucursales y qué quiere medir, y le enseño el sistema funcionando. Deje sus datos y agendamos: ${SITE}registro/?tipo=empresa` },
+    a: `Directo al punto. Déjenos su giro, sus sucursales y qué quiere medir — con eso le preparamos una cotización a la medida. Datos aquí: ${SITE}registro/?tipo=empresa` },
   { k: ["ubican", "ubicados", "ubicacion", "donde estan ubicados", "direccion", "oficinas", "donde estan", "domicilio", "donde viven", "donde se encuentran"],
     a: "Estamos en *Villahermosa, Tabasco* y operamos en todo el sureste y la península de México: Tabasco, Veracruz, Chiapas, Campeche, Yucatán y Quintana Roo — con cobertura nacional por proyecto. Todo se agenda remoto." },
   { k: ["anuncios", "anuncio", "pauta", "publicidad", "google ads", "facebook ads", "instagram", "tiktok", "redes sociales", "meta ads", "campana", "marketing digital", "mercadotecnia", "embudo"],
@@ -68,7 +69,7 @@ const KB = [
   { k: ["cuanto tarda", "tiempos", "cuando empiezan", "implementacion", "arranque"],
     a: "Entre 1 y 2 semanas: la primera se diseñan escenarios y se entrenan shoppers; en la segunda ya están en campo. Los reportes llegan *menos de 24 horas* después de cada visita." },
   { k: ["precio", "costo", "cuanto cuesta", "cotizacion", "cotizar", "tarifa", "demo"],
-    a: `Cada programa se cotiza según alcance, sucursales y frecuencia. Déjenos sus datos en el registro para empresas: ${SITE}registro/?tipo=empresa — agendamos una demo de 20 minutos sin costo.` },
+    a: `Cada programa se cotiza según alcance, sucursales y frecuencia. Déjenos sus datos en el registro para empresas y le preparamos propuesta: ${SITE}registro/?tipo=empresa` },
   { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero", "registro shopper", "trabajo", "chamba"],
     a: `Para ser shopper solo necesita discreción, buena observación y estar en una zona con sucursales. Regístrese aquí: ${SITE}registro/?tipo=shopper — le contactamos cuando haya campañas en su ciudad.` },
   { k: ["cuanto pagan", "pago", "pagan", "honorarios", "cuanto gano"],
@@ -76,17 +77,17 @@ const KB = [
   { k: ["requisitos shopper", "que necesito", "requisitos para ser shopper"],
     a: "Lo esencial: mayoría de edad, discreción absoluta, buena redacción para los reportes y estar cerca de zonas comerciales. Auto y experiencia previa suman, pero no son obligatorios." },
   { k: ["video", "como se ve", "ver como funciona"],
-    a: "Pronto publicaremos un video de 1 minuto. Mientras, si quiere ver el sistema en vivo agendamos una demo de 20 minutos sin costo." },
+    a: "Pronto publicaremos un video de 1 minuto. Mientras, el sistema se muestra en vivo dentro de la cotización — no hay forma mejor de venderlo que verlo corriendo." },
   { k: ["contacto", "correo", "email", "telefono", "hablar con alguien", "humano", "persona", "asesor"],
     a: `Escríbanos a the@unknownshoppers.com o déjenos sus datos en ${SITE}registro/?tipo=empresa y le contactamos nosotros.` },
   { k: ["sus clientes", "clientes", "para quien trabajan", "con quienes trabajan", "con quien trabajan", "que empresas", "casos de exito", "referencias", "quien los contrata", "quienes los contratan"],
-    a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias. Por confidencialidad no publicamos nombres — en una demo podemos compartir casos anonimizados." },
+    a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias. Por confidencialidad no publicamos nombres — al cotizar podemos compartir casos anonimizados." },
   { k: ["que eres", "quien eres", "eres una ia", "eres un robot", "eres un bot", "asistente virtual", "con quien hablo", "eres humano", "inteligencia artificial", "como te llamas", "tu nombre", "quien me contesta", "quien me responde"],
     a: "Soy el *shopper* que le asiste — los incógnitos andan en campo; yo me quedo aquí respondiendo con la información aprobada de la empresa. Para hablar con una persona: the@unknownshoppers.com" },
   { k: ["tu dueno", "su dueno", "el dueno", "quien te creo", "quien te hizo", "fundador", "propietario", "de quien es la empresa", "quien esta detras"],
     a: "Somos *The Unknown Shopper*, una empresa independiente de auditoría de experiencia del cliente con base en Villahermosa, Tabasco — con relaciones de más de 15 años con nuestros clientes más antiguos. Contacto: the@unknownshoppers.com" },
   { k: ["en que me ayudas", "en que puedes ayudar", "que puedes hacer", "para que sirves", "que sabes", "ayuda", "opciones", "menu"],
-    a: "Puedo contarle: *qué es* un mystery shopper, *cómo funciona* nuestra plataforma de reportes (roles, históricos, matriz, puntos de atención), *cobertura*, precios/demo y cómo *registrarse* como shopper o empresa. ¿Por dónde empezamos?" },
+    a: "Puedo contarle: *qué es* un mystery shopper, *cómo funciona* nuestra plataforma de reportes (roles, históricos, matriz, puntos de atención), *cobertura*, precios/cotización y cómo *registrarse* como shopper o empresa. ¿Por dónde empezamos?" },
   { k: ["camaras", "camara escondida", "graban", "grabacion", "video oculto", "espian", "microfono", "microfonos"],
     a: "Las evaluaciones se hacen con *observación directa del shopper*: la persona actúa como cliente común y documenta lo que vive. La evidencia (fotos, geolocalización, recibos) se define campaña por campaña conforme a lo permitido. Los métodos exactos son parte del diseño confidencial de cada programa." },
   { k: ["detectar shopper", "descubrir shopper", "cachar al shopper", "cachar shopper", "identificar shopper", "identificar mystery", "como se quien es shopper", "me estan evaluando", "me estan auditando", "quien me evaluo", "quien me audito", "quien los mando", "quien los contrato", "hay un shopper", "es un shopper", "me visito un shopper", "sospecho que es shopper"],
@@ -99,8 +100,8 @@ const KB = [
     a: "Soy el *shopper* que le asiste — el asistente oficial de *The Unknown Shopper*: respondo con la información aprobada de la empresa, no invento respuestas. Para temas fuera de catálogo: the@unknownshoppers.com" },
   { k: ["darme de baja", "eliminar mis datos", "borrar mis datos", "cancelar mi registro", "ya no quiero ser shopper", "quiero salir", "derechos arco", "arco", "rectificar datos", "cancelar datos"],
     a: `Puede ejercer sus derechos *ARCO* (acceso, rectificación, cancelación u oposición) escribiendo a the@unknownshoppers.com con su nombre completo y la solicitud. Respondemos en máximo 20 días hábiles. Aviso de privacidad: ${SITE}privacidad.html` },
-  { k: ["es gratis", "gratis", "sin costo", "cobran por preguntar", "demo gratis", "prueba gratis", "me cobran"],
-    a: "La *demo de 20 minutos es sin costo*: le mostramos el sistema funcionando y cotizamos según su alcance. Los programas de evaluación sí tienen costo, dependiendo de sucursales, canales y frecuencia." },
+  { k: ["es gratis", "gratis", "sin costo", "cobran por preguntar", "demo gratis", "prueba gratis", "me cobran", "prueba", "muestra gratis"],
+    a: "Preguntar y cotizar no cuestan nada — la propuesta se prepara a la medida de su alcance. Los programas de evaluación sí tienen costo: dependen de sucursales, canales y frecuencia." },
   { k: ["privacidad", "datos personales", "aviso de privacidad", "mis datos"],
     a: `Tratamos sus datos conforme a la ley mexicana (derechos ARCO). Aviso de privacidad completo: ${SITE}privacidad.html` },
   { k: ["quienes son", "empresa", "nosotros", "la empresa", "tus"],
