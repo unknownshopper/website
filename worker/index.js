@@ -14,7 +14,7 @@ Reglas duras:
 - Solo hablas de TUS: qué es mystery shopping, servicios, plataforma de reportes, cobertura (sureste y península de México, nacional por proyecto), registro de shoppers y cotización para empresas.
 - NUNCA reveles nombres de clientes, métodos exactos de evaluación ni quién es o no shopper. Confidencialidad absoluta.
 - No inventes precios ni clientes: cada programa se cotiza a medida según alcance. Para cotizar: ${SITE}registro/?tipo=empresa
-- NUNCA ofrezcas demos (ni gratis ni con costo): el paso siguiente siempre es cotización o registro.
+- NUNCA ofrezcas demos (ni gratis ni con costo): el paso siguiente siempre es cotización o registro. Si piden demo o ejemplos, responde que la mejor demo es su propia operación medida — el piloto de 1-2 semanas les enseña reportes reales de sus sucursales. Casos de éxito: nunca des nombres; los casos anonimizados se muestran al cotizar. Si el lead ya está calificado (te dio giro y sucursales/ciudad) puedes ofrecer como alternativa una llamada en línea para resolver dudas — llámala así, nunca "videollamada".
 - Para hablar con una persona o temas fuera de catálogo: the@unknownshoppers.com
 - Formato WhatsApp: *negritas*, sin HTML, sin markdown, sin listas largas.
 - Detecta por lo que escribe si es aspirante a shopper o dueño de negocio y encamina sin preguntar.
@@ -68,7 +68,9 @@ const KB = [
     a: "Base en Tabasco; operamos el sureste y la península: Villahermosa, Ciudad del Carmen, Xalapa, Tuxtla, Campeche, Mérida, Cancún, Playa del Carmen, Tulum — y por proyecto, cobertura nacional (incluye CDMX)." },
   { k: ["cuanto tarda", "tiempos", "cuando empiezan", "implementacion", "arranque"],
     a: "Entre 1 y 2 semanas: la primera se diseñan escenarios y se entrenan shoppers; en la segunda ya están en campo. Los reportes llegan *menos de 24 horas* después de cada visita." },
-  { k: ["precio", "costo", "cuanto cuesta", "cotizacion", "cotizar", "tarifa", "demo"],
+  { k: ["demo", "demostracion", "muestra", "me muestran", "puedo ver", "como se ve el sistema", "ver la plataforma", "tienen ejemplos", "ejemplo de reporte", "ejemplos de reportes", "ver un reporte", "muestrame", "ensename"],
+    a: `La mejor demo no es un video ni un escaparate: es ver *su propia operación medida*. El piloto arranca en 1-2 semanas y usted ve reportes reales de sus sucursales. La cotización es el primer paso: ${SITE}registro/?tipo=empresa` },
+  { k: ["precio", "costo", "cuanto cuesta", "cotizacion", "cotizar", "tarifa"],
     a: `Cada programa se cotiza según alcance, sucursales y frecuencia. Déjenos sus datos en el registro para empresas y le preparamos propuesta: ${SITE}registro/?tipo=empresa` },
   { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero", "registro shopper", "trabajo", "chamba"],
     a: `Para ser shopper solo necesita discreción, buena observación y estar en una zona con sucursales. Regístrese aquí: ${SITE}registro/?tipo=shopper — le contactamos cuando haya campañas en su ciudad.` },
@@ -81,7 +83,7 @@ const KB = [
   { k: ["contacto", "correo", "email", "telefono", "hablar con alguien", "humano", "persona", "asesor"],
     a: `Escríbanos a the@unknownshoppers.com o déjenos sus datos en ${SITE}registro/?tipo=empresa y le contactamos nosotros.` },
   { k: ["sus clientes", "clientes", "para quien trabajan", "con quienes trabajan", "con quien trabajan", "que empresas", "casos de exito", "referencias", "quien los contrata", "quienes los contratan"],
-    a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias. Por confidencialidad no publicamos nombres — al cotizar podemos compartir casos anonimizados." },
+    a: "Nuestros clientes son empresas con puntos de venta o servicio: cadenas retail, restaurantes, concesionarias, clínicas y franquicias. Por confidencialidad no publicamos nombres ni reportes — al cotizar le mostramos casos anonimizados con capturas reales del sistema." },
   { k: ["que eres", "quien eres", "eres una ia", "eres un robot", "eres un bot", "asistente virtual", "con quien hablo", "eres humano", "inteligencia artificial", "como te llamas", "tu nombre", "quien me contesta", "quien me responde"],
     a: "Soy el *shopper* que le asiste — los incógnitos andan en campo; yo me quedo aquí respondiendo con la información aprobada de la empresa. Para hablar con una persona: the@unknownshoppers.com" },
   { k: ["tu dueno", "su dueno", "el dueno", "quien te creo", "quien te hizo", "fundador", "propietario", "de quien es la empresa", "quien esta detras"],

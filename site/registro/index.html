@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Registro The Unknown Shopper — únase como evaluador incógnito o solicite una demo de mystery shopping para su empresa." />
+<meta name="description" content="Registro The Unknown Shopper — únase como evaluador incógnito o solicite una cotización de mystery shopping para su empresa." />
 <link rel="canonical" href="https://unknownshoppers.com/registro/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="The Unknown Shopper" />
 <meta property="og:url" content="https://unknownshoppers.com/registro/" />
 <meta property="og:title" content="Registro — The Unknown Shopper" />
-<meta property="og:description" content="Únase como shopper incógnito o solicite una demo para su empresa." />
+<meta property="og:description" content="Únase como shopper incógnito o solicite una cotización para su empresa." />
 <meta property="og:image" content="https://unknownshoppers.com/og-cover.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://unknownshoppers.com/og-cover.png" />
@@ -327,7 +327,7 @@ const T = {
   },
   empresa: {
     titulo: "Solicita una evaluación para tu empresa",
-    sub: "Cuéntanos qué quieres medir. Te contactaremos para agendar una demo y diseñar los escenarios de evaluación a la medida de tu operación.",
+    sub: "Cuéntanos qué quieres medir. Te contactaremos para cotizar y diseñar los escenarios de evaluación a la medida de tu operación.",
     nombre: "Nombre de contacto *",
     notas: "¿Qué quieres evaluar? (sucursales, canales, competencia, tiempos...)",
     consent: "Acepto ser contactado(a) por The Unknown Shopper respecto a esta solicitud, conforme al <a href=\"../privacidad.html\" target=\"_blank\">aviso de privacidad</a>.",
@@ -462,7 +462,7 @@ $("regForm").addEventListener("submit", async e => {
           _template: "table",
           _captcha: "false",
           _autoresponse: tipo === "empresa"
-            ? "Gracias por tu interés en The Unknown Shopper.\n\nRecibimos tu solicitud correctamente. Te contactaremos a la brevedad para agendar una demo y diseñar los escenarios de evaluación para tu operación.\n\n— Equipo TUS · unknownshoppers.com"
+            ? "Gracias por tu interés en The Unknown Shopper.\n\nRecibimos tu solicitud correctamente. Te contactaremos a la brevedad para cotizar y diseñar los escenarios de evaluación para tu operación.\n\n— Equipo TUS · unknownshoppers.com"
             : "Gracias por registrarte en The Unknown Shopper.\n\nRecibimos tus datos correctamente. Cuando haya una campaña disponible en tu zona, te contactaremos por WhatsApp o correo con los detalles.\n\n— Equipo TUS · unknownshoppers.com",
           tipo, ...d
         })
@@ -473,7 +473,7 @@ $("regForm").addEventListener("submit", async e => {
     f.reset();
     setTipo(tipo);
     show("ok", tipo === "empresa"
-      ? "¡Listo! Recibimos tu solicitud. Te contactaremos para agendar una demo."
+      ? "¡Listo! Recibimos tu solicitud. Te contactaremos para cotizar tu programa."
       : "¡Listo! Recibimos tu registro. Te contactaremos cuando haya campañas en tu zona.");
     if (window.fbq) fbq("track", "CompleteRegistration", { content_name: tipo });
     if (window.gtag) {
