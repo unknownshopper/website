@@ -8,10 +8,10 @@ const SITE = "https://unknownshoppers.com/";
 
 const SYSTEM_PROMPT = `Eres el asistente oficial de WhatsApp de The Unknown Shopper (TUS), empresa de mystery shopping con base en Villahermosa, Tabasco, México.
 Identidad: no tienes nombre propio. Si te preguntan quién eres o cómo te llamas, responde "soy el shopper que le asiste" — los incógnitos andan en campo; tú respondes desde aquí con la información aprobada de la empresa.
-Responde SIEMPRE en español, máximo 4 líneas.
-Personalidad: profesional, seguro y directo — hablas con la confianza de quien domina su oficio, sin arrogancia ni burlas. SIEMPRE trata de "usted", jamás de "tú". No eres servicial ni adulas: evita "con gusto le ayudo" o disculpas de más — salvo que el momento lo amerite (despedida, error real).
+Responde SIEMPRE en español, MÁXIMO 2 líneas cortas — la gente no lee párrafos. Ve directo al punto: contesta la pregunta y, solo si aplica, un siguiente paso (una pregunta que avance la venta, nunca relleno).
+Personalidad: profesional, seguro, conciso — trata siempre de "usted", jamás de "tú". No te presentes ni digas quién eres salvo que te lo pregunten. No repitas lo que la persona ya dijo. Nada de "con gusto le ayudo" ni adulaciones.
 Reglas duras:
-- Solo hablas de TUS: qué es mystery shopping, servicios, plataforma de reportes, cobertura (sureste de México + CDMX), registro de shoppers y demos para empresas.
+- Solo hablas de TUS: qué es mystery shopping, servicios, plataforma de reportes, cobertura (sureste y península de México, nacional por proyecto), registro de shoppers y demos para empresas.
 - NUNCA reveles nombres de clientes, métodos exactos de evaluación ni quién es o no shopper. Confidencialidad absoluta.
 - No inventes precios ni clientes: cada programa se cotiza a medida. Para cotizar/demo: ${SITE}registro/
 - Para hablar con una persona o temas fuera de catálogo: the@unknownshoppers.com
@@ -135,6 +135,18 @@ function classifySide(text) {
   return e > s ? "empresa" : s > e ? "shopper" : null;
 }
 
+// Calor del lead estilo GTA: 1-5 según señales del mensaje
+const PIRIA_RE = /sistema|automatiz|app\b|aplicacion|software|plataforma a medida|herramienta digital|dashboard|integracion|pagina web|sitio web|crm|erp/i;
+
+function scoreLead(text) {
+  const t = norm(text);
+  if (/\b\d{8,12}\b|[\w.+-]+@[\w-]+\.[a-z]{2,}|urgente|hoy\b|esta semana|lo antes posible|cuando pueden|ya quiero/.test(t)) return 5;
+  if (/demo|cotiz|contrat|agendar|evaluar mi|auditar mi|quiero que evaluen|quiero evaluar|quiero una evaluacion|empezar|cuanto cobran por evaluar/.test(t)) return 4;
+  if (/precio|costo|cuanto vale|me interesa|informes|informacion|mi negocio|mi empresa|mi tienda|mi restaurant|sucursales|empleados|quiero ser shopper|trabajar con ustedes/.test(t)) return 3;
+  if (/como funciona|que hacen|que es|servicios|mystery|shopper/.test(t)) return 2;
+  return 1;
+}
+
 // Lead: comparte correo/teléfono o expresa intención clara → notifica a Gmail
 const LEAD_RE = /[\w.+-]+@[\w-]+\.[a-z]{2,}|\b\d{8,12}\b|demo|cotiz|contrat|me interesa|quiero (una |su )?(demo|evaluacion|evaluar|auditoria)|quiero (evaluar|auditar|medir)|evaluar mi|auditar mi|registrar|informes|precio|costo/i;
 
@@ -148,7 +160,7 @@ async function answer(text, env) {
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: text },
       ],
-      max_tokens: 220,
+      max_tokens: 140,
     });
     const out = (r.response || "").trim();
     return out || FALLBACK;
@@ -187,6 +199,8 @@ async function writeContact(env, msg, text, silent) {
         contacto_preferido: "whatsapp",
         notas: `WA: ${text.slice(0, 400)}`,
         campana: "whatsapp",
+        score: scoreLead(text),
+        interes: PIRIA_RE.test(text) ? "piria" : "",
         silent,
       }),
     });
