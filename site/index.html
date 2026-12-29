@@ -1342,7 +1342,7 @@ gtag('config', 'G-RVW79M5P7C');
 
   // ===== Chat asistente (base de conocimiento ampliable) =====
   const KB = [
-    { k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal"],
+    { lo: true, k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal"],
       a: "¡Hola! Soy <b>Lupita Insider</b> — la que le dice lo que sus clientes no le dicen. Puedo contarle del mystery shopping, la plataforma de reportes, cobertura, o cómo registrarse. ¿Por dónde empezamos?" },
     { w: "i", k: ["mystery shopper", "que es un shopper", "incognito", "comprador incognito", "cliente incognito", "cliente misterioso"],
       a: "Un <b>mystery shopper</b> es una persona capacitada que visita un negocio haciéndose pasar por un cliente común y documenta objetivamente su experiencia: tiempos, trato, cumplimiento de protocolos. El personal nunca sabe que está siendo evaluado, así que los datos reflejan la operación real." },
@@ -1372,7 +1372,7 @@ gtag('config', 'G-RVW79M5P7C');
       a: "La mejor demo no es un video: es ver tu propia operación medida. El piloto arranca en 1-2 semanas y ves reportes reales de tus sucursales — el primer paso es <a href='registro/?tipo=empresa'>cotizar</a>." },
     { k: ["precio", "costo", "cuanto cuesta", "cotizacion", "tarifa", "cotizar"],
       a: "Cada programa se cotiza según alcance, sucursales y frecuencia — y cuesta menos que un cliente que se va sin avisarle por qué. Déjanos tus datos en el <a href='registro/?tipo=empresa'>registro para empresas</a> y preparamos tu cotización; si lo prefieres, agendamos una llamada en línea." },
-    { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero"],
+    { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero", "curriculum", "cv", "postularme", "evaluador", "busco trabajo", "busco empleo", "trabajar con ustedes", "quiero trabajar", "aspirante"],
       a: "Para ser shopper solo necesitas discreción, buena observación y estar en una zona con sucursales. <a href='registro/?tipo=shopper'>Regístrate aquí</a> y te contactamos cuando haya campañas en tu ciudad." },
     { k: ["cuanto pagan", "pago", "pagan", "honorarios", "cuanto gano"],
       a: "Cada evaluación tiene una remuneración según la campaña (complejidad, distancia, requisitos). Te informamos el monto antes de aceptar cada asignación. <a href='registro/?tipo=shopper'>Regístrate</a> para recibir convocatorias." },
@@ -1414,7 +1414,7 @@ gtag('config', 'G-RVW79M5P7C');
       a: "Tratamos tus datos conforme a la ley mexicana (derechos ARCO). Lee el <a href='privacidad.html'>aviso de privacidad</a> completo." },
     { k: ["quienes son", "empresa", "nosotros", "la empresa", "tus"],
       a: "Somos <b>The Unknown Shopper</b>, una plataforma de auditoría de experiencia del cliente con base en Villahermosa, Tabasco. Datos reales, no suposiciones." },
-    { k: ["gracias", "ok", "perfecto", "vale", "adios", "bye"],
+    { lo: true, k: ["gracias", "ok", "perfecto", "vale", "adios", "bye"],
       a: "¡Con gusto! Si surge otra duda, aquí estoy. Y si quieres dar el siguiente paso: <a href='registro/?tipo=empresa'>cotización para empresas</a> · <a href='registro/?tipo=shopper'>registro de shoppers</a>." },
     { w: "i", k: ["evidencia", "fotos", "pruebas", "verificada"],
       a: "Cada visita queda validada con <b>geolocalización, fotos y recibos de compra</b> — evidencia real con identidad protegida." }
@@ -1434,14 +1434,16 @@ gtag('config', 'G-RVW79M5P7C');
   }
   function answer(q) {
     const nq = " " + norm(q) + " ";
-    let best = null, bestScore = 0;
+    let best = null, bestScore = 0, low = null, lowScore = 0;
     for (const e of KB) {
       let sc = 0;
       for (const k of e.k) if (nq.includes(" " + norm(k))) sc += k.includes(" ") ? 2 : 1;
-      if (sc > bestScore) { bestScore = sc; best = e; }
+      if (e.lo) { if (sc > lowScore) { lowScore = sc; low = e; } }
+      else if (sc > bestScore) { bestScore = sc; best = e; }
     }
-    return best && bestScore >= 1
-      ? { a: best.a, w: best.w }
+    const win = best || low;
+    return win
+      ? { a: win.a, w: win.w }
       : { a: "Esa me la reservo — de lo que sí sé, pregúnteme por mystery shopping, la plataforma, cobertura o registro. Para todo lo demás: the@unknownshoppers.com." };
   }
   let incoCount = 0, skitDone = false;

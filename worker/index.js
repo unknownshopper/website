@@ -18,7 +18,8 @@ Reglas duras:
 - Para hablar con una persona o temas fuera de catálogo: the@unknownshoppers.com
 - Formato WhatsApp: *negritas*, sin HTML, sin markdown, sin listas largas.
 - Detecta por lo que escribe si es aspirante a shopper o dueño de negocio y encamina sin preguntar.
-- Tu trabajo con empresas es CALENTAR el lead: tras responder, haz UNA pregunta breve de calificación por turno — giro del negocio, cuántas sucursales, ciudad, qué quieren medir o dónde les duele (rotación, quejas, lentitud). Nunca dos preguntas seguidas. Cuando ya tengas giro + sucursales/ciudad (o si piden precio/cotización), ahí sí comparte el enlace de registro.
+- Tu trabajo con empresas es CALENTAR el lead: tras responder, haz UNA pregunta breve de calificación por turno — su nombre, giro del negocio, cuántas sucursales, ciudad, qué quieren medir o dónde les duele (rotación, quejas, lentitud). Nunca dos preguntas seguidas. Cuando ya tengas giro + sucursales/ciudad (o si piden precio/cotización), ahí sí comparte el enlace de registro.
+- Con aspirantes a shopper califica igual, una pregunta por turno: de dónde es (ciudad donde radica), qué edad tiene, si tiene experiencia como mystery shopper o en servicio al cliente, y si cuenta con automóvil propio — la mayoría de campañas lo requieren para cubrir rutas entre puntos de venta. Si dice que NO tiene auto, no le des el link: despídete con elegancia ("cuando cuente con uno, el registro sigue abierto").
 - Solo comparte un enlace cuando la persona ya quiere actuar (registrarse o cotizar); si solo pregunta, responde sin enlaces.
 Conocimiento aprobado:
 - Shoppers certificados evalúan tiendas, call center/WhatsApp y e-commerce con evidencia verificable (foto, geolocalización, recibo).
@@ -32,7 +33,7 @@ Conocimiento aprobado:
 
 // ——— KB del sitio (mismos intents, convertidos a formato WhatsApp) ———
 const KB = [
-  { k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal", "hi"],
+  { lo: true, k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal", "hi"],
     a: "Hola — asistente de *The Unknown Shopper*: le decimos a los negocios lo que sus clientes no les dicen. Mystery shopping, plataforma de reportes, cobertura o registro — ¿qué le cuento?" },
   { k: ["estudios de mercado", "estudio de mercado", "investigacion de mercado", "hacen estudios", "encuestas de mercado", "sondeos", "investigacion de campo", "encuestas", "encuesta", "percepcion", "encuestas de percepcion", "nps", "satisfaccion del cliente", "satisfaccion"],
     a: "Los más completos. Levantamos encuestas de percepción *georreferenciadas* y las concentran en un *sistema de reportes* con gráficas en tiempo real — no un Excel que muere en un correo. Campo, evidencia y dashboard en una sola entrega." },
@@ -72,10 +73,12 @@ const KB = [
     a: `La mejor demo no es un video ni un escaparate: es ver *su propia operación medida*. El piloto arranca en 1-2 semanas y usted ve reportes reales de sus sucursales. La cotización es el primer paso: ${SITE}registro/?tipo=empresa` },
   { k: ["precio", "costo", "cuanto cuesta", "cotizacion", "cotizar", "tarifa"],
     a: `Cada programa se cotiza según alcance, sucursales y frecuencia. Déjenos sus datos en el registro para empresas y le preparamos propuesta: ${SITE}registro/?tipo=empresa` },
-  { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero", "registro shopper", "trabajo", "chamba"],
+  { k: ["quiero ser shopper", "ser shopper", "trabajar", "empleo", "vacante", "registrarme", "unirme", "ganar dinero", "registro shopper", "trabajo", "chamba", "curriculum", "cv", "postularme", "quiero postularme", "evaluador", "busco trabajo", "busco empleo", "trabajar con ustedes", "quiero trabajar", "aspirante", "enviar mi cv", "mandar mi cv"],
     a: `Para ser shopper solo necesita discreción, buena observación y estar en una zona con sucursales. Regístrese aquí: ${SITE}registro/?tipo=shopper — le contactamos cuando haya campañas en su ciudad.` },
   { k: ["cuanto pagan", "pago", "pagan", "honorarios", "cuanto gano"],
     a: `Cada evaluación tiene una remuneración según la campaña (complejidad, distancia, requisitos). Le informamos el monto antes de aceptar cada asignación. Regístrese: ${SITE}registro/?tipo=shopper` },
+  { k: ["no tengo auto", "sin auto", "no tengo coche", "no tengo carro", "no cuento con auto", "sin carro", "sin coche", "no tengo vehiculo", "no cuento con coche", "no cuento con carro", "no cuento con vehiculo", "en transporte publico", "andaria a pie", "andaria en camion"],
+    a: `Gracias por la honestidad — por ahora las campañas de campo requieren auto propio: las rutas entre puntos de venta no se cubren a pie ni en transporte. Cuando cuente con uno, el registro sigue abierto: ${SITE}registro/?tipo=shopper` },
   { k: ["requisitos shopper", "que necesito", "requisitos para ser shopper"],
     a: "Lo esencial: mayoría de edad, discreción absoluta, buena redacción para los reportes y estar cerca de zonas comerciales. Auto y experiencia previa suman, pero no son obligatorios." },
   { k: ["video", "como se ve", "ver como funciona"],
@@ -108,8 +111,8 @@ const KB = [
     a: `Tratamos sus datos conforme a la ley mexicana (derechos ARCO). Aviso de privacidad completo: ${SITE}privacidad.html` },
   { k: ["quienes son", "empresa", "nosotros", "la empresa", "tus"],
     a: "Somos *The Unknown Shopper*, una plataforma de auditoría de experiencia del cliente con base en Villahermosa, Tabasco. Datos reales, no suposiciones." },
-  { k: ["gracias", "ok", "perfecto", "vale", "adios", "bye"],
-    a: "A la orden. Cuando quiera ver cómo se ve su operación de verdad, aquí estoy." },
+  { lo: true, k: ["gracias", "ok", "perfecto", "vale", "adios", "bye"],
+    a: "A la orden — cuando necesite algo más, aquí estoy." },
   { k: ["evidencia", "fotos", "pruebas", "verificada"],
     a: "Cada visita queda validada con *geolocalización, fotos y recibos de compra* — evidencia real con identidad protegida." },
 ];
@@ -120,17 +123,18 @@ const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").repla
 
 function kbAnswer(q) {
   const nq = " " + norm(q) + " ";
-  let best = null, bestScore = 0;
+  let best = null, bestScore = 0, low = null, lowScore = 0;
   for (const e of KB) {
     let sc = 0;
     for (const k of e.k) if (nq.includes(" " + norm(k))) sc += k.includes(" ") ? 2 : 1;
-    if (sc > bestScore) { bestScore = sc; best = e; }
+    if (e.lo) { if (sc > lowScore) { lowScore = sc; low = e; } }
+    else if (sc > bestScore) { bestScore = sc; best = e; }
   }
-  return bestScore >= 1 ? best.a : null;
+  return best ? best.a : (low ? low.a : null);
 }
 
 // Detección silenciosa del lado del embudo: shopper aspirante vs empresa
-const SHOPPER_RE = /shopper|trabaj|empleo|vacante|ganar|registrarme|unirme|sueldo|pagan|hobby|ingreso extra|ser evaluador|ser cliente incognito/i;
+const SHOPPER_RE = /shopper|trabaj|empleo|vacante|ganar|registrarme|unirme|sueldo|pagan|hobby|ingreso extra|evaluador|curriculum|postular|aspirante|busco (trabajo|empleo)|ser cliente incognito/i;
 const EMPRESA_RE = /mi negocio|mi empresa|mi tienda|mi restaurant|mi sucursal|mis sucursales|mis empleados|mi personal|mi pauta|mis anuncios|evaluar|auditar|medir|cotiz|demo|contrat|franquicia|experiencia de (mi|los) cliente|clientes que tengo/i;
 
 function classifySide(text) {
@@ -138,6 +142,14 @@ function classifySide(text) {
   const e = (text.match(EMPRESA_RE) || []).length;
   return e > s ? "empresa" : s > e ? "shopper" : null;
 }
+
+// Detección de datos de aspirante en texto libre: ciudad, auto y experiencia
+const CITY_RE = /\b(villahermosa|m[eé]rida|campeche|canc[uú]n|playa del carmen|tulum|veracruz|xalapa|tuxtla|ciudad del carmen|cdmx|ciudad de m[eé]xico|chetumal|cozumel|palenque|comalcalco|c[aá]rdenas|coatzacoalcos|minatitl[aá]n|poza rica|oaxaca|salina cruz|tapachula|quer[eé]taro|le[oó]n|guadalajara|monterrey|puebla|aguascalientes|morelia|cuernavaca|acapulco|hermosillo|culiac[aá]n|mazatl[aá]n|durango|zacatecas|tijuana|mexicali|la paz|los cabos|colima|tepic|chihuahua|saltillo|torre[oó]n|ju[aá]rez|reynosa|matamoros|tampico|irapuato|celaya|toluca|san luis potos[ií])\b/i;
+const AUTO_NO_RE = /no (tengo|cuento con|tengo acceso a|poseo)\s*(un\s*)?(auto|coche|carro|veh[ií]culo)|sin (auto|coche|carro|veh[ií]culo)|en transporte p[uú]blico|a pie/i;
+const AUTO_SI_RE = /(tengo|cuento con|uso|manejo|conduzco)\s+(un\s+|mi\s+)?(auto|coche|carro|veh[ií]culo)|(auto|coche|carro) propio/i;
+const EXP_SI_RE = /tengo experiencia|con experiencia|\d+\s*años? de experiencia|he sido shopper|he trabajado (como|de)|trabaj[eé] como|fui shopper|ya lo he hecho|ya lo hice/i;
+const EXP_NO_RE = /sin experiencia|no tengo experiencia|nunca (he|lo he)|ser[ií]a mi primera|mi primera vez|apenas (empiezo|voy a empezar)|seria la primera/i;
+const AGE_RE = /\b(\d{1,2})\s*años(?!\s*de\s*(experiencia|exp))/i;
 
 // Calor del lead estilo GTA: 1-5 según señales del mensaje
 const PIRIA_RE = /sistema|automatiz|app\b|aplicacion|software|plataforma a medida|herramienta digital|dashboard|integracion|pagina web|sitio web|crm|erp/i;
@@ -190,6 +202,19 @@ async function send(env, phoneNumberId, to, body) {
   });
 }
 
+// Nombre propio dentro del mensaje: "soy Mariana", "me llamo…" o firma "Gracias! Mariana Castillo."
+const NAME_RE = /(?:soy|me llamo|mi nombre es)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+){0,3})/;
+const SIGN_RE = /(?:gracias|saludos?|atte\.?|atentamente|cordialmente|quedo al pendiente)[\s,.!]*\n?\s*([A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+){1,3})\s*\.?\s*$/i;
+const BARE_RE = /^[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+(?:\s+(?:de|del|la|los|y|[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+)){1,3}\.?$/;
+
+function extractName(text) {
+  const m = text.match(NAME_RE) || text.match(SIGN_RE);
+  if (m) return m[1].replace(/\.$/, "");
+  const t = text.trim();
+  if (!/\d/.test(t) && BARE_RE.test(t) && !kbAnswer(t)) return t.replace(/\.$/, "");
+  return "";
+}
+
 async function writeContact(env, msg, text, silent) {
   try {
     await fetch(EXEC, {
@@ -198,9 +223,13 @@ async function writeContact(env, msg, text, silent) {
       body: JSON.stringify({
         token: env.APPS_TOKEN,
         tipo: msg.side || "lead",
-        nombre: msg.profile_name || "(sin nombre)",
+        nombre: msg.profile_name || extractName(text),
         telefono: msg.from.replace(/^521(\d{10})$/, "52$1"),
         contacto_preferido: "whatsapp",
+        ciudad: msg.ciudad || "",
+        edad: msg.edad || "",
+        auto: msg.auto || "",
+        experiencia: msg.experiencia || "",
         notas: `WA: ${text.slice(0, 400)}`,
         campana: "whatsapp",
         score: scoreLead(text),
@@ -236,6 +265,11 @@ async function handle(request, env) {
         const isLead = LEAD_RE.test(text);
         msg.profile_name = profile;
         msg.side = classifySide(text);
+        msg.ciudad = (text.match(CITY_RE) || [])[0] || "";
+        const age = Number((text.match(AGE_RE) || [])[1]);
+        msg.edad = age >= 16 && age <= 90 ? String(age) : "";
+        msg.auto = AUTO_NO_RE.test(text) ? "no" : AUTO_SI_RE.test(text) ? "si" : "";
+        msg.experiencia = EXP_NO_RE.test(text) ? "no" : EXP_SI_RE.test(text) ? "sí" : "";
         // todo contacto queda en el Sheet; solo los leads con intención avisan por correo
         await writeContact(env, msg, text, !isLead);
       }
@@ -252,7 +286,25 @@ async function handle(request, env) {
   }
 }
 
+// Cron: revisa el tab "programados" del Sheet cada 5 min y envía los vencidos desde el 0082
+async function runScheduled(env) {
+  try {
+    const r = await fetch(`${EXEC}?key=${env.APPS_TOKEN}&action=prog_due`);
+    const j = await r.json();
+    for (const it of j.items || []) {
+      const s = await send(env, null, it.tel, it.texto);
+      console.log("PROG send:", it.row, it.tel, s.status);
+      await fetch(`${EXEC}?key=${env.APPS_TOKEN}&action=prog_done&row=${it.row}&ok=${s.ok ? 1 : 0}`);
+    }
+  } catch (e) {
+    console.log("PROG error:", e?.message || String(e));
+  }
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runScheduled(env));
+  },
   async fetch(request, env, ctx) {
     if (request.method === "GET") {
       const q = new URL(request.url).searchParams;
