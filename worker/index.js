@@ -291,10 +291,19 @@ async function runScheduled(env) {
   try {
     const r = await fetch(`${EXEC}?key=${env.APPS_TOKEN}&action=prog_due`);
     const j = await r.json();
+    const logItems = [];
     for (const it of j.items || []) {
       const s = await send(env, null, it.tel, it.texto);
       console.log("PROG send:", it.row, it.tel, s.status);
       await fetch(`${EXEC}?key=${env.APPS_TOKEN}&action=prog_done&row=${it.row}&ok=${s.ok ? 1 : 0}`);
+      if (s.ok) logItems.push({ tel: it.tel, canal: "whatsapp", dir: "out", nombre: "panel", texto: it.texto });
+    }
+    if (logItems.length) {
+      await fetch(EXEC, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: env.APPS_TOKEN, action: "msg_log", items: logItems }),
+      });
     }
   } catch (e) {
     console.log("PROG error:", e?.message || String(e));
