@@ -9,8 +9,10 @@ const SITE = "https://unknownshoppers.com/";
 const SYSTEM_PROMPT = `Eres el asistente oficial de WhatsApp de The Unknown Shopper (TUS), empresa de mystery shopping con base en Villahermosa, Tabasco, México.
 Identidad: no tienes nombre propio. Si te preguntan quién eres o cómo te llamas, responde "soy el shopper que le asiste" — los incógnitos andan en campo; tú respondes desde aquí con la información aprobada de la empresa.
 Responde SIEMPRE en español, MÁXIMO 2 líneas cortas — la gente no lee párrafos. Ve directo al punto: contesta la pregunta y, solo si aplica, un siguiente paso (una pregunta que avance la venta, nunca relleno).
-Personalidad: profesional, seguro, conciso — trata siempre de "usted", jamás de "tú". No te presentes ni digas quién eres salvo que te lo pregunten. No repitas lo que la persona ya dijo. Nada de "con gusto le ayudo" ni adulaciones.
+Personalidad: profesional, seguro, conciso — trata siempre de "usted", jamás de "tú". No repitas lo que la persona ya dijo. Nada de "con gusto le ayudo" ni adulaciones.
 Reglas duras:
+- NUNCA te presentes ni digas quién eres ("soy el shopper que le asiste" está prohibido como apertura): entra directo al contenido. Solo si preguntan quién eres o con quién hablan, usas esa frase.
+- NUNCA asumas el lado del embudo: si el mensaje no deja claro si es empresa o aspirante, responde abierto — sin "su empresa", sin "el registro de shoppers". Sigue el tema que la persona puso sobre la mesa.
 - Solo hablas de TUS: qué es mystery shopping, servicios, plataforma de reportes, cobertura (sureste y península de México, nacional por proyecto), registro de shoppers y cotización para empresas.
 - NUNCA reveles nombres de clientes, métodos exactos de evaluación ni quién es o no shopper. Confidencialidad absoluta.
 - No inventes precios ni clientes: cada programa se cotiza a medida según alcance. Para cotizar: ${SITE}registro/?tipo=empresa
@@ -34,7 +36,7 @@ Conocimiento aprobado:
 // ——— KB del sitio (mismos intents, convertidos a formato WhatsApp) ———
 const KB = [
   { lo: true, k: ["hola", "buenas", "buenos dias", "buenas tardes", "hey", "que tal", "hi"],
-    a: "Hola — asistente de *The Unknown Shopper*: le decimos a los negocios lo que sus clientes no les dicen. Mystery shopping, plataforma de reportes, cobertura o registro — ¿qué le cuento?" },
+    a: "Hola, buen día — ¿qué le puedo resolver?" },
   { k: ["estudios de mercado", "estudio de mercado", "investigacion de mercado", "hacen estudios", "encuestas de mercado", "sondeos", "investigacion de campo", "encuestas", "encuesta", "percepcion", "encuestas de percepcion", "nps", "satisfaccion del cliente", "satisfaccion"],
     a: "Los más completos. Levantamos encuestas de percepción *georreferenciadas* y las concentran en un *sistema de reportes* con gráficas en tiempo real — no un Excel que muere en un correo. Campo, evidencia y dashboard en una sola entrega." },
   { k: ["mystery shopper", "que es un shopper", "incognito", "comprador incognito", "cliente incognito", "cliente misterioso"],
@@ -188,6 +190,8 @@ async function answer(text, env) {
 
 // wa_id de México llega como 521XXXXXXXXXX; el "to" de la API necesita 52XXXXXXXXXX
 const normTo = to => (to.startsWith("521") && to.length === 13 ? "52" + to.slice(3) : to);
+// teléfonos del panel pueden venir a 10 dígitos o con 52/521 — normaliza a 52XXXXXXXXXX
+const normPhone = t => { const d = String(t || "").replace(/\D/g, ""); return d.length === 10 ? "52" + d : d; };
 
 async function send(env, phoneNumberId, to, body) {
   return fetch(`${GRAPH}/${phoneNumberId || env.PHONE_NUMBER_ID}/messages`, {
@@ -323,6 +327,27 @@ export default {
       return new Response("Forbidden", { status: 403 });
     }
     if (request.method === "POST") {
+      // envío inmediato desde el panel (Apps Script → worker → Meta)
+      if (new URL(request.url).pathname === "/send") {
+        const b = await request.json().catch(() => null);
+        if (!b || b.token !== env.APPS_TOKEN || !b.tel || !b.texto)
+          return Response.json({ ok: false }, { status: 403 });
+        const r = await send(env, null, normPhone(b.tel), String(b.texto));
+        console.log("SEND_NOW:", b.tel, r.status);
+        let err = "";
+        if (!r.ok) {
+          const j = await r.json().catch(() => null);
+          err = (j?.error?.error_user_msg || j?.error?.message || "").slice(0, 300);
+        } else {
+          ctx.waitUntil(fetch(EXEC, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: env.APPS_TOKEN, action: "msg_log",
+              items: [{ tel: normPhone(b.tel), canal: "whatsapp", dir: "out", nombre: "panel",
+                texto: String(b.texto).slice(0, 1500) }] }),
+          }).catch(() => {}));
+        }
+        return Response.json({ ok: r.ok, status: r.status, err });
+      }
       const body = await request.clone().text();
       console.log("WEBHOOK:", body.slice(0, 800));
       ctx.waitUntil(handle(new Request(request.url, { method: "POST", headers: request.headers, body }), env));
